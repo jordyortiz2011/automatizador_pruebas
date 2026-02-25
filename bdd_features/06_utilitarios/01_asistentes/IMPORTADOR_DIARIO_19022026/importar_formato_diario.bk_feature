@@ -1,0 +1,71 @@
+# language: es
+# Utilitarios > Asistentes > Importar Formato de Diario
+#
+# Columnas del template Excel (hoja Importador_Asientos):
+#   A:(vacío) B:nasiento  C:ccodcue   D:cglosa    E:ndebe     F:nhaber
+#   G:ccodenti H:cdesenti  I:ctipdoc   J:ccodruc   K:crazsoc   L:cmoneda
+#   M:ntc      N:ffecha    O:ccoddoc   P:cserie    Q:cnumero   R:ccodcos
+#   S:ccodcos2 T:ccodpresu U:ncomp     V:cmreg     W:ffechaven
+#
+# ID-005 y ID-006 (subdiario / libro de registro) son validaciones de campos UI,
+# no de columnas Excel. Esos casos ya están cubiertos en:
+#   Importador_Diario_inconsistencias.feature
+
+Característica: Importar formato de diario
+  Como usuario del sistema Contable Contador SQL 2026
+  Quiero importar archivos Excel con formato de diario
+  Para generar asientos contables de manera automatizada
+
+  Antecedentes:
+    Dado que el sistema esta conectado al modulo "6_1_8_Importar_Formato_Diario"
+
+  @6.1_importar_formato_diario @cargar_excel @ID-001_caso_exitoso
+  Escenario: Importar archivo Excel de diario sin inconsistencias y generar asientos
+    Dado guardo el conteo de registros en la bd dinamica en la tabla "cf_diario"
+    Cuando ejecuto la prueba "generar_asientos" con archivo "IMPORTADOR_DIARIO_ID-001.xlsx"
+    Entonces la prueba debe ser exitosa
+    Y la tabla "cf_diario" en la bd dinamica tiene mas registros que antes
+
+  @6.1_importar_formato_diario @ID-002_validar_cuenta_contable
+  Escenario: Validar que las cuentas contables existen en el plan de cuentas
+    Entonces los valores de la columna "C" del archivo "IMPORTADOR_DIARIO_ID-002.xlsx" desde la fila "2" existen en la bd dinamica segun la consulta "select ccodcue from cf_plan where cper='2026'"
+
+  @6.1_importar_formato_diario @ID-003_validar_debe_haber_no_cero
+  Escenario: Validar que la suma de Debe y Haber no es cero en ninguna linea
+    Entonces en el archivo "IMPORTADOR_DIARIO_ID-003.xlsx" desde la fila "2" las columnas "E" y "F" no pueden ser ambas iguales a cero
+
+  @6.1_importar_formato_diario @ID-004_validar_fecha_periodo_activo
+  Escenario: Validar que las fechas del documento no superen 12 meses respecto al mes del modulo
+    Dado capturo el mes y año del modulo
+    Entonces las fechas en la columna "N" del archivo "IMPORTADOR_DIARIO_ID-004.xlsx" desde la fila "2" no tienen mas de 12 meses de diferencia con el mes del modulo
+
+  # ID-005 Subdiario no existente:
+  #   Validacion de campo UI — el subdiario se selecciona en la pantalla del modulo,
+  #   no proviene de columna Excel. Cubierto en Importador_Diario_inconsistencias.feature.
+  #
+  # ID-006 Libro de Registro no existente:
+  #   Validacion de campo UI — el libro de registro se selecciona en pantalla.
+  #   Cubierto en Importador_Diario_inconsistencias.feature.
+
+  @6.1_importar_formato_diario @ID-007_validar_tipo_documento
+  Escenario: Validar que el tipo de documento existe en la tabla de documentos
+    Entonces los valores de la columna "O" del archivo "IMPORTADOR_DIARIO_ID-007.xlsx" desde la fila "2" existen en la bd dinamica segun la consulta "select ccoddoc from cg_doc order by ccoddoc"
+
+  @6.1_importar_formato_diario @ID-008_validar_longitud_serie
+  Escenario: Validar que la serie tiene exactamente 20 caracteres
+    Entonces los valores de la columna "P" del archivo "IMPORTADOR_DIARIO_ID-008.xlsx" desde la fila "2" tienen "20" caracteres
+
+  @6.1_importar_formato_diario @ID-009_validar_longitud_numero
+  Escenario: Validar que el numero de documento tiene exactamente 20 caracteres
+    Entonces los valores de la columna "Q" del archivo "IMPORTADOR_DIARIO_ID-009.xlsx" desde la fila "2" tienen "20" caracteres
+
+  @6.1_importar_formato_diario @ID-010_validar_glosa_caracteres
+  Escenario: Validar que la glosa no contiene caracteres especiales invalidos
+    Entonces los valores de la columna "D" del archivo "IMPORTADOR_DIARIO_ID-010 .xlsx" desde la fila "2" no contienen los caracteres:
+      | caracter | descripcion      |
+      | "        | comillas dobles  |
+      | '        | comillas simples |
+      | \|       | barra vertical   |
+      | ^        | caret            |
+      | ~        | tilde            |
+      | >        | mayor que        |

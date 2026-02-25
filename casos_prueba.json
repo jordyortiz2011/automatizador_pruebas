@@ -1,0 +1,1818 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "descripcion": "Casos de prueba automatizados para Contable Contador SQL 2026",
+    "autor": "Sistema de Automatización",
+    "fecha_creacion": "2026-02-03"
+  },
+  "configuracion_global": {
+    "tiempo_espera_ventana": 3,
+    "tiempo_espera_elemento": 2,
+    "tiempo_entre_acciones": 0.5,
+    "reintentos_maximos": 3,
+    "capturar_screenshots": true,
+    "carpeta_screenshots": "screenshots_pruebas",
+    "carpeta_logs": "logs_pruebas"
+  },
+  "casos_prueba": {
+    "1_1_Empresas": {
+      "modulo": "Archivos > Empresas > Empresas",
+      "descripcion": "Pruebas del módulo de gestión de empresas",
+      "ventana_titulo": "EMPRESAS DEL SISTEMA",
+      "navegacion": {
+        "menu": "Archivos",
+        "tecla_menu": "a",
+        "ruta": [
+          "Empresas",
+          "Empresas"
+        ],
+        "posiciones": [
+          1,
+          1
+        ]
+      },
+      "pruebas": {
+        "crear_empresa": {
+          "nombre": "Crear Nueva Empresa",
+          "descripcion": "Crea una nueva empresa de prueba en el sistema",
+          "tipo": "CRUD_CREATE",
+          "datos_prueba": {
+            "codigo": "999",
+            "descripcion": "TEST",
+            "ruc": "20508997567",
+            "plantilla_activa": true,
+            "ruta_plantilla": "D:\\CONTASISCORPSQLCONTADOR\\Plantillas\\x64\\PlantillaContasiscorpSQL.bak"
+          },
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Nuevo",
+              "parametros": {
+                "identificador": "Nuevo",
+                "atajo_teclado": "%n"
+              },
+              "espera_despues": 1.5
+            },
+            {
+              "orden": 2,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar código de empresa",
+              "parametros": {
+                "campo": "Código",
+                "valor": "{datos_prueba.codigo}",
+                "limpiar_antes": true
+              },
+              "espera_despues": 0.9
+            },
+            {
+              "orden": 3,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar descripción de empresa",
+              "parametros": {
+                "campo": "la ",
+                "valor": "{datos_prueba.descripcion}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 0.9
+            },
+            {
+              "orden": 4,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar RUC de empresa",
+              "parametros": {
+                "campo": "RUC",
+                "valor": "{datos_prueba.ruc}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{ENTER}"
+              },
+              "espera_despues": 2
+            },
+            {
+              "orden": 5,
+              "accion": "esperar_dialogo",
+              "descripcion": "Esperar diálogo de confirmación",
+              "parametros": {
+                "titulo_contiene": "Contable Contador SQL",
+                "texto_contiene": "¿Está seguro de crear la empresa",
+                "timeout": 5
+              },
+              "espera_despues": 3
+            },
+            {
+              "orden": 6,
+              "accion": "click_boton_dialogo",
+              "descripcion": "Confirmar creación presionando Sí",
+              "parametros": {
+                "boton": "Sí",
+                "alternativas": [
+                  "Si",
+                  "&Sí",
+                  "&Si",
+                  "Yes"
+                ]
+              },
+              "espera_despues": 5.0
+            },
+            {
+              "orden": 7,
+              "accion": "click_boton_dialogo",
+              "descripcion": "Aceptar la creacion de la nueva empresa",
+              "parametros": {
+                "boton": "Aceptar",
+                "alternativas": [
+                  "Aceptar"
+                ]
+              },
+              "espera_despues": 1
+            },
+            {
+              "orden": 8,
+              "accion": "verificar_bd",
+              "descripcion": "Verificar que la empresa se registro en la base de datos",
+              "parametros": {
+                "tabla": "cg_contasis",
+                "columna": "ccodemp",
+                "valor": "{datos_prueba.codigo}",
+                "mensaje_exito": "Empresa verificada en BD",
+                "mensaje_error": "Error: La empresa no se encontro en la BD"
+              }
+            }
+          ],
+          "limpieza": {
+            "ejecutar": false,
+            "descripcion": "Eliminar empresa de prueba después del test",
+            "pasos": []
+          }
+        },
+        "modificar_empresa": {
+          "nombre": "Modificar Empresa",
+          "descripcion": "Busca empresa por codigo con OCR, selecciona, modifica descripcion y graba",
+          "tipo": "CRUD_UPDATE",
+          "datos_prueba": {
+            "codigo": "002",
+            "nueva_descripcion": "EMPRESA MODIFICADA"
+          },
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "buscar_texto_ocr",
+              "descripcion": "Buscar empresa por codigo en el grid",
+              "parametros": {
+                "texto_buscar": "{datos_prueba.codigo}",
+                "click": true,
+                "mensaje_exito": "Empresa encontrada y seleccionada en el grid",
+                "mensaje_error": "Error: No se encontro la empresa con el codigo especificado en el grid"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 2,
+              "accion": "click_boton",
+              "descripcion": "Presionar boton Modificar",
+              "parametros": {
+                "identificador": "Modificar",
+                "atajo_teclado": "%m"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 3,
+              "accion": "presionar_tecla",
+              "descripcion": "Seleccionar tecla ",
+              "parametros": {
+                "tecla": "{right}",
+                "modificadores": [
+                  "ctrl",
+                  "shift"
+                ],
+                "repeticiones": 3
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 4,
+              "accion": "presionar_tecla",
+              "descripcion": "Seleccionar tecla ",
+              "parametros": {
+                "tecla": "{DELETE}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 5,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar código de usuario",
+              "parametros": {
+                "campo": "Descripción",
+                "valor": "{datos_prueba.nueva_descripcion}",
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 6,
+              "accion": "presionar_tecla",
+              "descripcion": "Presionar boton Grabar",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 1.5
+            },
+            {
+              "orden": 7,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que los cambios se guardaron",
+              "parametros": {
+                "tipo_verificacion": "registro_en_grid",
+                "valor_busqueda": "{datos_prueba.nueva_descripcion}",
+                "mensaje_exito": "Empresa modificada exitosamente",
+                "mensaje_error": "Error: Los cambios no se reflejaron en el grid"
+              }
+            }
+          ]
+        },
+        "eliminar_empresa": {
+          "nombre": "Eliminar Empresa",
+          "descripcion": "Elimina una empresa existente del sistema",
+          "tipo": "CRUD_DELETE",
+          "datos_prueba": {
+            "codigo": "999"
+          },
+          "prerequisitos": [
+            "crear_empresa"
+          ],
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Presionar flecha abajo para seleccionar fila",
+              "parametros": {
+                "tecla": "{DOWN}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Eliminar",
+              "parametros": {
+                "identificador": "Elimina",
+                "tipo_busqueda": "texto",
+                "alternativas": [
+                  "&Elimina",
+                  "Eliminar",
+                  "Borrar"
+                ],
+                "atajo_teclado": "%e"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 3,
+              "accion": "click_boton_dialogo",
+              "descripcion": "Confirmar eliminación",
+              "parametros": {
+                "boton": "Sí",
+                "alternativas": [
+                  "Si",
+                  "&Sí",
+                  "&Si",
+                  "Yes"
+                ],
+                "atajo_teclado": "%s"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 5,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que la empresa fue eliminada",
+              "parametros": {
+                "tipo_verificacion": "registro_no_existe",
+                "campo_busqueda": "Cod.",
+                "valor_busqueda": "{datos_prueba.codigo}",
+                "mensaje_exito": "Empresa eliminada exitosamente",
+                "mensaje_error": "Error: La empresa aún existe en el grid"
+              }
+            }
+          ]
+        }
+      },
+      "cierre_ventana": {
+        "metodo": "boton",
+        "identificador": "Cerrar",
+        "alternativas": [
+          "&Cerrar",
+          "Salir"
+        ],
+        "atajo_teclado": "%c"
+      }
+    },
+    "1_1_Propiedades_Empresa": {
+      "modulo": "Archivos > Empresas > Propiedades de la empresa",
+      "descripcion": "Pruebas de propiedades de la empresa activa",
+      "ventana_titulo": "PROPIEDADES DE LA EMPRESA",
+      "navegacion": {
+        "menu": "Archivos",
+        "tecla_menu": "a",
+        "ruta": [
+          "Empresas",
+          "Propiedades de la empresa"
+        ],
+        "posiciones": [
+          1,
+          2
+        ]
+      },
+      "pruebas": {
+        "modificar_direccion": {
+          "nombre": "Modificar Dirección de Empresa",
+          "descripcion": "Modifica la dirección de la empresa activa",
+          "tipo": "CRUD_UPDATE",
+          "datos_prueba": {
+            "nueva_direccion": "CALLE LIMA 123"
+          },
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Modificar para habilitar edición",
+              "parametros": {
+                "identificador": "Modificar",
+                "atajo_teclado": "%m"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 2,
+              "accion": "click_coordenadas",
+              "descripcion": "Triple click en el campo Dirección y borrar",
+              "parametros": {
+                "x": 652,
+                "y": 470,
+                "clicks": 3,
+                "tecla_despues": "{DELETE}"
+              },
+              "espera_despues": 0.3
+            },
+            {
+              "orden": 3,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar nueva dirección",
+              "parametros": {
+                "campo": "Dirección",
+                "valor": "{datos_prueba.nueva_direccion}",
+                "limpiar_antes": false
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 4,
+              "accion": "click_coordenadas",
+              "descripcion": "Presionar botón Grabar para guardar los cambios",
+              "parametros": {
+                "x": 940,
+                "y": 770,
+                "clicks": 1
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 5,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar mediante OCR que la dirección se guardó",
+              "parametros": {
+                "tipo_verificacion": "registro_en_grid",
+                "valor_busqueda": "{datos_prueba.nueva_direccion}",
+                "mensaje_exito": "Dirección modificada exitosamente",
+                "mensaje_error": "Error: La dirección no se actualizó"
+              }
+            }
+          ]
+        }
+      },
+      "cierre_ventana": {
+        "metodo": "boton",
+        "identificador": "Cerrar",
+        "alternativas": [
+          "&Cerrar",
+          "Salir"
+        ],
+        "atajo_teclado": "%c"
+      }
+    },
+    "1_2_Usuarios": {
+      "modulo": "Archivos > Usuarios",
+      "descripcion": "Pruebas del módulo de gestión de usuarios del sistema",
+      "ventana_titulo": "USUARIOS DEL SISTEMA",
+      "navegacion": {
+        "menu": "Archivos",
+        "tecla_menu": "a",
+        "ruta": [
+          "Usuarios"
+        ],
+        "posiciones": [
+          2
+        ]
+      },
+      "pruebas": {
+        "crear_usuario": {
+          "nombre": "Crear Nuevo Usuario",
+          "descripcion": "Crea un nuevo usuario de prueba en el sistema",
+          "tipo": "CRUD_CREATE",
+          "datos_prueba": {
+            "codigo": "ZZPRUEBA",
+            "nombre": "Usuario Test",
+            "apellido_paterno": "Paterno",
+            "apellido_materno": "Materno",
+            "email": "prueba@test.com"
+          },
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Nuevo",
+              "parametros": {
+                "identificador": "Nuevo",
+                "atajo_teclado": "%n"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 2,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar código de usuario",
+              "parametros": {
+                "campo": "Código",
+                "valor": "{datos_prueba.codigo}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 3,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar nombre de usuario",
+              "parametros": {
+                "campo": "Nombre",
+                "valor": "{datos_prueba.nombre}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 4,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar apellido paterno",
+              "parametros": {
+                "campo": "Apellido Paterno",
+                "valor": "{datos_prueba.apellido_paterno}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 5,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar apellido materno",
+              "parametros": {
+                "campo": "Apellido Materno",
+                "valor": "{datos_prueba.apellido_materno}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 6,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar email",
+              "parametros": {
+                "campo": "Email",
+                "valor": "{datos_prueba.email}",
+                "limpiar_antes": true
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 7,
+              "accion": "click_coordenadas",
+              "descripcion": "Presionar botón Grabar para guardar los cambios",
+              "parametros": {
+                "x": 920,
+                "y": 920,
+                "clicks": 1
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 9,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el usuario se creó correctamente",
+              "parametros": {
+                "tipo_verificacion": "registro_en_grid",
+                "campo_busqueda": "Cod.",
+                "valor_busqueda": "{datos_prueba.codigo}",
+                "mensaje_exito": "Usuario creado exitosamente",
+                "mensaje_error": "Error: El usuario no se encontró en el grid"
+              }
+            }
+          ]
+        },
+        "modificar_usuario": {
+          "nombre": "Modificar Usuario",
+          "descripcion": "Modifica los datos de un usuario existente",
+          "tipo": "CRUD_UPDATE",
+          "datos_prueba": {
+            "codigo": "nombre",
+            "nuevo_nombre": "NUEVO NOMBRE",
+            "grid_fila_y": 130
+          },
+          "prerequisitos": [
+            "crear_usuario"
+          ],
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Ir al final del grid con Ctrl+End",
+              "parametros": {
+                "tecla": "{END}",
+                "modificadores": [
+                  "ctrl"
+                ]
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Modificar",
+              "parametros": {
+                "identificador": "Modificar",
+                "atajo_teclado": "%m"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 3,
+              "accion": "click_coordenadas",
+              "descripcion": "Triple click en el campo nombre y borrar",
+              "parametros": {
+                "x": 740,
+                "y": 660,
+                "clicks": 3,
+                "tecla_despues": "{DELETE}"
+              },
+              "espera_despues": 0.3
+            },
+            {
+              "orden": 4,
+              "accion": "ingresar_texto",
+              "descripcion": "Modificar nombre del usuario",
+              "parametros": {
+                "campo": "Nombre",
+                "valor": "{datos_prueba.nuevo_nombre}",
+                "limpiar_antes": true
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 5,
+              "accion": "click_coordenadas",
+              "descripcion": "Presionar botón Grabar para guardar los cambios",
+              "parametros": {
+                "x": 920,
+                "y": 920,
+                "clicks": 1
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 6,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que los cambios se guardaron",
+              "parametros": {
+                "tipo_verificacion": "registro_en_grid",
+                "valor_busqueda": "{datos_prueba.nuevo_nombre}",
+                "mensaje_exito": "Usuario modificado exitosamente",
+                "mensaje_error": "Error: Los cambios no se reflejaron"
+              }
+            }
+          ]
+        },
+        "eliminar_usuario": {
+          "nombre": "Eliminar Usuario",
+          "descripcion": "Elimina un usuario existente del sistema",
+          "tipo": "CRUD_DELETE",
+          "datos_prueba": {
+            "codigo": "ZZPRUEBA"
+          },
+          "prerequisitos": [
+            "crear_usuario",
+            "modificar_usuario"
+          ],
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Ir al final del grid con Ctrl+End",
+              "parametros": {
+                "tecla": "{END}",
+                "modificadores": [
+                  "ctrl"
+                ]
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Eliminar",
+              "parametros": {
+                "identificador": "Elimina",
+                "tipo_busqueda": "texto",
+                "alternativas": [
+                  "&Elimina",
+                  "Eliminar",
+                  "Borrar"
+                ],
+                "atajo_teclado": "%e"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 3,
+              "accion": "click_boton_dialogo",
+              "descripcion": "Confirmar eliminación",
+              "parametros": {
+                "boton": "Sí",
+                "alternativas": [
+                  "Si",
+                  "&Sí",
+                  "&Si",
+                  "Yes"
+                ],
+                "atajo_teclado": "%s"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 4,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el usuario fue eliminado",
+              "parametros": {
+                "tipo_verificacion": "registro_no_existe",
+                "campo_busqueda": "Cod.",
+                "valor_busqueda": "{datos_prueba.codigo}",
+                "mensaje_exito": "Usuario eliminado exitosamente",
+                "mensaje_error": "Error: El usuario aún existe en el grid"
+              }
+            }
+          ]
+        }
+      },
+      "cierre_ventana": {
+        "metodo": "boton",
+        "identificador": "Cerrar",
+        "alternativas": [
+          "&Cerrar",
+          "Salir"
+        ],
+        "atajo_teclado": "%c"
+      }
+    },
+    "1_3_Tipo_Cambio": {
+      "modulo": "Archivos > Tipo de Cambio",
+      "descripcion": "Pruebas del módulo de Tipo de Cambio",
+      "ventana_titulo": "TIPO DE CAMBIO",
+      "navegacion": {
+        "menu": "Archivos",
+        "tecla_menu": "a",
+        "ruta": [
+          "Tipo de Cambio"
+        ],
+        "posiciones": [
+          3
+        ]
+      },
+      "pruebas": {
+        "crear_cambio": {
+          "nombre": "Crear Nuevo Tipo de Cambio",
+          "descripcion": "Crea un nuevo tipo de cambio de prueba en el sistema",
+          "tipo": "CRUD_CREATE",
+          "datos_prueba": {
+            "fecha": "31/12/2026",
+            "tc_comercial": "3.51",
+            "publicacion_venta": "3.52",
+            "publicacion_compra": "3.53",
+            "cierre_venta": "3.54",
+            "cierre_compra": "3.55"
+          },
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Nuevo",
+              "parametros": {
+                "identificador": "Nuevo",
+                "atajo_teclado": "%n"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 2,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar fecha",
+              "parametros": {
+                "campo": "fecha",
+                "valor": "{datos_prueba.fecha}",
+                "limpiar_antes": true
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 3,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar TC Comercial",
+              "parametros": {
+                "campo": "tc_comercial",
+                "valor": "{datos_prueba.tc_comercial}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 4,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar Publicación Venta",
+              "parametros": {
+                "campo": "publicacion_venta",
+                "valor": "{datos_prueba.publicacion_venta}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 5,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar Publicación Compra",
+              "parametros": {
+                "campo": "publicacion_compra",
+                "valor": "{datos_prueba.publicacion_compra}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 6,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar Cierre Venta",
+              "parametros": {
+                "campo": "cierre_venta",
+                "valor": "{datos_prueba.cierre_venta}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 7,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar Cierra Compra",
+              "parametros": {
+                "campo": "cierre_compra",
+                "valor": "{datos_prueba.cierre_compra}",
+                "limpiar_antes": true
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 8,
+              "accion": "click_coordenadas",
+              "descripcion": "Presionar botón Grabar para guardar los cambios",
+              "parametros": {
+                "x": 930,
+                "y": 750,
+                "clicks": 1
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 9,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el registro se creó correctamente",
+              "parametros": {
+                "tipo_verificacion": "registro_en_grid",
+                "campo_busqueda": "Fecha",
+                "valor_busqueda": "{datos_prueba.fecha}",
+                "mensaje_exito": "Registro creado exitosamente",
+                "mensaje_error": "Error: El registro no se encontró en el grid"
+              }
+            }
+          ]
+        },
+        "modificar_usuario": {
+          "nombre": "Modificar Usuario",
+          "descripcion": "Modifica los datos de un usuario existente",
+          "tipo": "CRUD_UPDATE",
+          "datos_prueba": {
+            "codigo": "nombre",
+            "nuevo_nombre": "NUEVO NOMBRE",
+            "grid_fila_y": 130
+          },
+          "prerequisitos": [
+            "crear_usuario"
+          ],
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Ir al final del grid con Ctrl+End",
+              "parametros": {
+                "tecla": "{END}",
+                "modificadores": [
+                  "ctrl"
+                ]
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Modificar",
+              "parametros": {
+                "identificador": "Modificar",
+                "atajo_teclado": "%m"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 3,
+              "accion": "click_coordenadas",
+              "descripcion": "Triple click en el campo nombre y borrar",
+              "parametros": {
+                "x": 740,
+                "y": 660,
+                "clicks": 3,
+                "tecla_despues": "{DELETE}"
+              },
+              "espera_despues": 0.3
+            },
+            {
+              "orden": 4,
+              "accion": "ingresar_texto",
+              "descripcion": "Modificar nombre del usuario",
+              "parametros": {
+                "campo": "Nombre",
+                "valor": "{datos_prueba.nuevo_nombre}",
+                "limpiar_antes": true
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 5,
+              "accion": "click_coordenadas",
+              "descripcion": "Presionar botón Grabar para guardar los cambios",
+              "parametros": {
+                "x": 920,
+                "y": 920,
+                "clicks": 1
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 6,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que los cambios se guardaron",
+              "parametros": {
+                "tipo_verificacion": "registro_en_grid",
+                "valor_busqueda": "{datos_prueba.nuevo_nombre}",
+                "mensaje_exito": "Usuario modificado exitosamente",
+                "mensaje_error": "Error: Los cambios no se reflejaron"
+              }
+            }
+          ]
+        },
+        "eliminar_usuario": {
+          "nombre": "Eliminar Usuario",
+          "descripcion": "Elimina un usuario existente del sistema",
+          "tipo": "CRUD_DELETE",
+          "datos_prueba": {
+            "codigo": "ZZPRUEBA"
+          },
+          "prerequisitos": [
+            "crear_usuario",
+            "modificar_usuario"
+          ],
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Ir al final del grid con Ctrl+End",
+              "parametros": {
+                "tecla": "{END}",
+                "modificadores": [
+                  "ctrl"
+                ]
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Eliminar",
+              "parametros": {
+                "identificador": "Elimina",
+                "tipo_busqueda": "texto",
+                "alternativas": [
+                  "&Elimina",
+                  "Eliminar",
+                  "Borrar"
+                ],
+                "atajo_teclado": "%e"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 3,
+              "accion": "click_boton_dialogo",
+              "descripcion": "Confirmar eliminación",
+              "parametros": {
+                "boton": "Sí",
+                "alternativas": [
+                  "Si",
+                  "&Sí",
+                  "&Si",
+                  "Yes"
+                ],
+                "atajo_teclado": "%s"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 4,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el usuario fue eliminado",
+              "parametros": {
+                "tipo_verificacion": "registro_no_existe",
+                "campo_busqueda": "Cod.",
+                "valor_busqueda": "{datos_prueba.codigo}",
+                "mensaje_exito": "Usuario eliminado exitosamente",
+                "mensaje_error": "Error: El usuario aún existe en el grid"
+              }
+            }
+          ]
+        }
+      },
+      "cierre_ventana": {
+        "metodo": "boton",
+        "identificador": "Cerrar",
+        "alternativas": [
+          "&Cerrar",
+          "Salir"
+        ],
+        "atajo_teclado": "%c"
+      }
+    },
+    "1_4_Plan_Contable": {
+      "modulo": "Archivos > Plan Contable General Empresarial > Plan Contable General Empresarial",
+      "descripcion": "Pruebas del Plan Contable General Empresarial",
+      "ventana_titulo": "PLAN DE CUENTAS",
+      "navegacion": {
+        "menu": "Archivos",
+        "tecla_menu": "a",
+        "ruta": [
+          "Plan Contable General Empresarial",
+          "Plan Contable General Empresarial"
+        ],
+        "posiciones": [
+          4,
+          1
+        ]
+      },
+      "pruebas": {
+        "crear_plan": {
+          "nombre": "Crear Nuevo Plan ",
+          "descripcion": "Crea un nuevo plaln en el sistema",
+          "tipo": "CRUD_CREATE",
+          "datos_prueba": {
+            "codigo": "00",
+            "descripcion": "Bien Test"
+          },
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Nuevo",
+              "parametros": {
+                "identificador": "Nuevo",
+                "atajo_teclado": "%n"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 2,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar Código",
+              "parametros": {
+                "campo": "codigo",
+                "valor": "{datos_prueba.codigo}",
+                "limpiar_antes": true,
+                "tecla_siguiente": "{DOWN}"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 3,
+              "accion": "ingresar_texto",
+              "descripcion": "Ingresar descripción",
+              "parametros": {
+                "campo": "descripcion",
+                "valor": "{datos_prueba.descripcion}",
+                "limpiar_antes": true
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 4,
+              "accion": "click_coordenadas",
+              "descripcion": "Presionar botón Grabar para guardar los cambios",
+              "parametros": {
+                "x": 1360,
+                "y": 915,
+                "clicks": 1
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 5,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el registro se creó correctamente",
+              "parametros": {
+                "tipo_verificacion": "registro_en_grid",
+                "campo_busqueda": "descripcion",
+                "valor_busqueda": "{datos_prueba.descripcion}",
+                "mensaje_exito": "Registro creado exitosamente",
+                "mensaje_error": "Error: El registro no se encontró en el grid"
+              }
+            }
+          ]
+        },
+        "modificar_plan": {
+          "nombre": "Modificar Usuario",
+          "descripcion": "Modifica los datos de un usuario existente",
+          "tipo": "CRUD_UPDATE",
+          "datos_prueba": {
+            "codigo": "nombre",
+            "nuevo_nombre": "NUEVO NOMBRE",
+            "grid_fila_y": 130
+          },
+          "prerequisitos": [
+            "crear_usuario"
+          ],
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Ir al final del grid con Ctrl+End",
+              "parametros": {
+                "tecla": "{END}",
+                "modificadores": [
+                  "ctrl"
+                ]
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Modificar",
+              "parametros": {
+                "identificador": "Modificar",
+                "atajo_teclado": "%m"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 3,
+              "accion": "click_coordenadas",
+              "descripcion": "Triple click en el campo nombre y borrar",
+              "parametros": {
+                "x": 740,
+                "y": 660,
+                "clicks": 3,
+                "tecla_despues": "{DELETE}"
+              },
+              "espera_despues": 0.3
+            },
+            {
+              "orden": 4,
+              "accion": "ingresar_texto",
+              "descripcion": "Modificar nombre del usuario",
+              "parametros": {
+                "campo": "Nombre",
+                "valor": "{datos_prueba.nuevo_nombre}",
+                "limpiar_antes": true
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 5,
+              "accion": "click_coordenadas",
+              "descripcion": "Presionar botón Grabar para guardar los cambios",
+              "parametros": {
+                "x": 920,
+                "y": 920,
+                "clicks": 1
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 6,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que los cambios se guardaron",
+              "parametros": {
+                "tipo_verificacion": "registro_en_grid",
+                "valor_busqueda": "{datos_prueba.nuevo_nombre}",
+                "mensaje_exito": "Usuario modificado exitosamente",
+                "mensaje_error": "Error: Los cambios no se reflejaron"
+              }
+            }
+          ]
+        },
+        "eliminar_plan": {
+          "nombre": "Eliminar Usuario",
+          "descripcion": "Elimina un usuario existente del sistema",
+          "tipo": "CRUD_DELETE",
+          "datos_prueba": {
+            "codigo": "ZZPRUEBA"
+          },
+          "prerequisitos": [
+            "crear_usuario",
+            "modificar_usuario"
+          ],
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Ir al final del grid con Ctrl+End",
+              "parametros": {
+                "tecla": "{END}",
+                "modificadores": [
+                  "ctrl"
+                ]
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "click_boton",
+              "descripcion": "Presionar botón Eliminar",
+              "parametros": {
+                "identificador": "Elimina",
+                "tipo_busqueda": "texto",
+                "alternativas": [
+                  "&Elimina",
+                  "Eliminar",
+                  "Borrar"
+                ],
+                "atajo_teclado": "%e"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 3,
+              "accion": "click_boton_dialogo",
+              "descripcion": "Confirmar eliminación",
+              "parametros": {
+                "boton": "Sí",
+                "alternativas": [
+                  "Si",
+                  "&Sí",
+                  "&Si",
+                  "Yes"
+                ],
+                "atajo_teclado": "%s"
+              },
+              "espera_despues": 1.0
+            },
+            {
+              "orden": 4,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el usuario fue eliminado",
+              "parametros": {
+                "tipo_verificacion": "registro_no_existe",
+                "campo_busqueda": "Cod.",
+                "valor_busqueda": "{datos_prueba.codigo}",
+                "mensaje_exito": "Usuario eliminado exitosamente",
+                "mensaje_error": "Error: El usuario aún existe en el grid"
+              }
+            }
+          ]
+        }
+      },
+      "cierre_ventana": {
+        "metodo": "boton",
+        "identificador": "Cerrar",
+        "alternativas": [
+          "&Cerrar",
+          "Salir"
+        ],
+        "atajo_teclado": "%c"
+      }
+    },
+    "6_1_Importar_Formato_Compras": {
+      "modulo": "Utilitarios > Asistentes > Importar Formato de Compras",
+      "descripcion": "Pruebas del importador de formato de compras desde archivos Excel",
+      "ventana_titulo": "IMPORTAR FORMATO DE COMPRAS",
+      "navegacion": {
+        "menu": "Utilitarios",
+        "tecla_menu": "u",
+        "ruta": [
+          "Asistentes",
+          "Importar Formato de Compras"
+        ],
+        "posiciones": [
+          1,
+          2
+        ]
+      },
+      "pruebas": {
+        "importar_archivo": {
+          "nombre": "Importar Archivo de Formato de Compras",
+          "descripcion": "Importa un archivo Excel mediante el dialogo de archivos de Windows y verifica que se cargue",
+          "tipo": "IMPORT",
+          "datos_prueba": {
+            "nombre_archivo": "",
+            "ruta_completa": ""
+          },
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Seleccionar la opción de importar",
+              "parametros": {
+                "tecla": "{RIGHT}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "presionar_tecla",
+              "descripcion": "Ingresar a la opción de importar",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 3,
+              "accion": "pegar_texto",
+              "descripcion": "Pegar ruta del archivo",
+              "parametros": {
+                "campo": "Importación compras",
+                "valor": "{datos_prueba.ruta_completa}",
+                "tecla_siguiente": "{ENTER}"
+              },
+              "espera_despues": 5.0
+            },
+            {
+              "orden": 4,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el archivo se cargo en el importador",
+              "parametros": {
+                "tipo_verificacion": "registro_no_existe",
+                "valor_busqueda": "No se puede importar",
+                "mensaje_exito": "Archivo validado correctamente por el  importador",
+                "mensaje_error": "Error: El archivo no contiene una estructura o datos validos."
+              }
+            }
+          ]
+        },
+        "generar_asientos": {
+          "nombre": "Generar Asientos Contables desde Importacion",
+          "descripcion": "Presiona el boton Generar Asientos para contabilizar las compras importadas",
+          "tipo": "PROCESS",
+          "datos_prueba": {},
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Seleccionar la opción de importar",
+              "parametros": {
+                "tecla": "{RIGHT}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "presionar_tecla",
+              "descripcion": "Ingresar a la opción de importar",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 3,
+              "accion": "pegar_texto",
+              "descripcion": "Pegar ruta del archivo",
+              "parametros": {
+                "campo": "Importación compras",
+                "valor": "{datos_prueba.ruta_completa}",
+                "tecla_siguiente": "{ENTER}"
+              },
+              "espera_despues": 5.0
+            },
+            {
+              "orden": 4,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el archivo se cargo en el importador",
+              "parametros": {
+                "tipo_verificacion": "registro_no_existe",
+                "valor_busqueda": "No se puede importar",
+                "mensaje_exito": "Archivo validado correctamente por el  importador",
+                "mensaje_error": "Error: El archivo no contiene una estructura o datos validos."
+              }
+            },
+            {
+              "orden": 5,
+              "accion": "presionar_tecla",
+              "descripcion": "Presionar flecha arriba para seleccionar botón importar",
+              "parametros": {
+                "tecla": "{UP}",
+                "repeticiones": 4
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 6,
+              "accion": "presionar_tecla",
+              "descripcion": "Presionar botón Generar Asientos",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 3.0
+            },
+            {
+              "orden": 7,
+              "accion": "presionar_tecla",
+              "descripcion": "Presionar enter en modal de confirmacion",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 1
+            }
+          ]
+        }
+      },
+      "cierre_ventana": {
+        "metodo": "escape"
+      }
+    },
+    "6_1_Importar_Formato_Ventas": {
+      "modulo": "Utilitarios > Asistentes > Importar Formato de Ventas",
+      "descripcion": "Pruebas del importador de formato de ventas desde archivos Excel",
+      "ventana_titulo": "IMPORTAR FORMATO DE VENTAS",
+      "navegacion": {
+        "menu": "Utilitarios",
+        "tecla_menu": "u",
+        "ruta": [
+          "Asistentes",
+          "Importar Formato de Ventas"
+        ],
+        "posiciones": [
+          1,
+          4
+        ]
+      },
+      "pruebas": {
+        "importar_archivo": {
+          "nombre": "Importar Archivo de Formato de Ventas",
+          "descripcion": "Importa un archivo Excel mediante el dialogo de archivos de Windows y verifica que se cargue",
+          "tipo": "IMPORT",
+          "datos_prueba": {
+            "nombre_archivo": "",
+            "ruta_completa": ""
+          },
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Seleccionar la opcion de importar",
+              "parametros": {
+                "tecla": "{RIGHT}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "presionar_tecla",
+              "descripcion": "Ingresar a la opcion de importar",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 3,
+              "accion": "pegar_texto",
+              "descripcion": "Pegar ruta del archivo",
+              "parametros": {
+                "campo": "Importación ventas",
+                "valor": "{datos_prueba.ruta_completa}",
+                "tecla_siguiente": "{ENTER}"
+              },
+              "espera_despues": 5.0
+            },
+            {
+              "orden": 4,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el archivo se cargo en el importador",
+              "parametros": {
+                "tipo_verificacion": "registro_no_existe",
+                "valor_busqueda": "No se puede importar",
+                "mensaje_exito": "Archivo validado correctamente por el importador de ventas",
+                "mensaje_error": "Error: El archivo no contiene una estructura o datos validos."
+              }
+            }
+          ]
+        },
+        "generar_asientos": {
+          "nombre": "Generar Asientos Contables desde Importacion de Ventas",
+          "descripcion": "Importa archivo, presiona Generar Asientos para contabilizar las ventas importadas",
+          "tipo": "PROCESS",
+          "datos_prueba": {},
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Seleccionar la opcion de importar",
+              "parametros": {
+                "tecla": "{RIGHT}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "presionar_tecla",
+              "descripcion": "Ingresar a la opcion de importar",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 3,
+              "accion": "pegar_texto",
+              "descripcion": "Pegar ruta del archivo",
+              "parametros": {
+                "campo": "Importación ventas",
+                "valor": "{datos_prueba.ruta_completa}",
+                "tecla_siguiente": "{ENTER}"
+              },
+              "espera_despues": 5.0
+            },
+            {
+              "orden": 4,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el archivo se cargo en el importador",
+              "parametros": {
+                "tipo_verificacion": "registro_no_existe",
+                "valor_busqueda": "No se puede importar",
+                "mensaje_exito": "Archivo validado correctamente por el importador de ventas",
+                "mensaje_error": "Error: El archivo no contiene una estructura o datos validos."
+              }
+            },
+            {
+              "orden": 5,
+              "accion": "presionar_tecla",
+              "descripcion": "Navegar al boton Generar Asientos",
+              "parametros": {
+                "tecla": "{UP}",
+                "repeticiones": 5
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 6,
+              "accion": "presionar_tecla",
+              "descripcion": "Presionar boton Generar Asientos",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 3.0
+            },
+            {
+              "orden": 7,
+              "accion": "presionar_tecla",
+              "descripcion": "Confirmar en modal de confirmacion",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 1
+            }
+          ]
+        }
+      },
+      "cierre_ventana": {
+        "metodo": "escape"
+      }
+    },
+    "6_1_8_Importar_Formato_Diario": {
+      "modulo": "Utilitarios > Asistentes > Importar Asientos de diario",
+      "descripcion": "Pruebas del importador de asientos de diario desde archivos Excel",
+      "ventana_titulo": "IMPORTAR ASIENTOS DE DIARIO",
+      "navegacion": {
+        "menu": "Utilitarios",
+        "tecla_menu": "u",
+        "ruta": [
+          "Asistentes",
+          "Importar Asientos de diario"
+        ],
+        "posiciones": [
+          1,
+          8
+        ]
+      },
+      "pruebas": {
+        "importar_archivo": {
+          "nombre": "Importar Archivo de Formato de Diario",
+          "descripcion": "Importa un archivo Excel mediante el dialogo de archivos de Windows y verifica que se cargue",
+          "tipo": "IMPORT",
+          "datos_prueba": {
+            "nombre_archivo": "",
+            "ruta_completa": ""
+          },
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Seleccionar la opcion de importar",
+              "parametros": {
+                "tecla": "{RIGHT}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "presionar_tecla",
+              "descripcion": "Ingresar a la opcion de importar",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 3,
+              "accion": "pegar_texto",
+              "descripcion": "Pegar ruta del archivo",
+              "parametros": {
+                "campo": "Importacion diario",
+                "valor": "{datos_prueba.ruta_completa}",
+                "tecla_siguiente": "{ENTER}"
+              },
+              "espera_despues": 5.0
+            },
+            {
+              "orden": 4,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el archivo se cargo en el importador",
+              "parametros": {
+                "tipo_verificacion": "registro_no_existe",
+                "valor_busqueda": "No se puede importar",
+                "mensaje_exito": "Archivo validado correctamente por el importador",
+                "mensaje_error": "Error: El archivo no contiene una estructura o datos validos."
+              }
+            }
+          ]
+        },
+        "generar_asientos": {
+          "nombre": "Generar Asientos Contables desde Importacion de Diario",
+          "descripcion": "Presiona el boton Generar Asientos para contabilizar los asientos importados",
+          "tipo": "PROCESS",
+          "datos_prueba": {},
+          "pasos": [
+            {
+              "orden": 1,
+              "accion": "presionar_tecla",
+              "descripcion": "Seleccionar la opcion de importar",
+              "parametros": {
+                "tecla": "{RIGHT}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 2,
+              "accion": "presionar_tecla",
+              "descripcion": "Ingresar a la opcion de importar",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 3,
+              "accion": "pegar_texto",
+              "descripcion": "Pegar ruta del archivo",
+              "parametros": {
+                "campo": "Importacion diario",
+                "valor": "{datos_prueba.ruta_completa}",
+                "tecla_siguiente": "{ENTER}"
+              },
+              "espera_despues": 5.0
+            },
+            {
+              "orden": 4,
+              "accion": "verificar_resultado",
+              "descripcion": "Verificar que el archivo se cargo en el importador",
+              "parametros": {
+                "tipo_verificacion": "registro_no_existe",
+                "valor_busqueda": "No se puede importar",
+                "mensaje_exito": "Archivo validado correctamente por el importador",
+                "mensaje_error": "Error: El archivo no contiene una estructura o datos validos."
+              }
+            },
+            {
+              "orden": 5,
+              "accion": "presionar_tecla",
+              "descripcion": "Subir para seleccionar boton Generar Asientos",
+              "parametros": {
+                "tecla": "{UP}",
+                "repeticiones": 4
+              },
+              "espera_despues": 0.5
+            },
+            {
+              "orden": 6,
+              "accion": "presionar_tecla",
+              "descripcion": "Presionar boton Generar Asientos",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 3.0
+            },
+            {
+              "orden": 7,
+              "accion": "presionar_tecla",
+              "descripcion": "Confirmar modal de confirmacion",
+              "parametros": {
+                "tecla": "{ENTER}"
+              },
+              "espera_despues": 1.0
+            }
+          ]
+        }
+      },
+      "cierre_ventana": {
+        "metodo": "escape"
+      }
+    }
+  },
+  "tipos_accion": {
+    "click_boton": {
+      "descripcion": "Hace clic en un botón",
+      "parametros_requeridos": [
+        "identificador"
+      ],
+      "parametros_opcionales": [
+        "tipo_busqueda",
+        "alternativas",
+        "coordenadas",
+        "atajo_teclado"
+      ]
+    },
+    "ingresar_texto": {
+      "descripcion": "Ingresa texto en un campo",
+      "parametros_requeridos": [
+        "campo",
+        "valor"
+      ],
+      "parametros_opcionales": [
+        "tipo_busqueda",
+        "limpiar_antes",
+        "alternativas",
+        "tecla_siguiente"
+      ]
+    },
+    "verificar_checkbox": {
+      "descripcion": "Verifica o cambia estado de checkbox",
+      "parametros_requeridos": [
+        "campo",
+        "estado_esperado"
+      ],
+      "parametros_opcionales": [
+        "tipo_busqueda",
+        "cambiar_si_diferente"
+      ]
+    },
+    "seleccionar_fila_grid": {
+      "descripcion": "Selecciona una fila en un grid/tabla",
+      "parametros_requeridos": [
+        "campo_busqueda",
+        "valor_busqueda"
+      ],
+      "parametros_opcionales": [
+        "doble_click"
+      ]
+    },
+    "esperar_dialogo": {
+      "descripcion": "Espera a que aparezca un diálogo",
+      "parametros_requeridos": [],
+      "parametros_opcionales": [
+        "titulo_contiene",
+        "texto_contiene",
+        "timeout"
+      ]
+    },
+    "click_boton_dialogo": {
+      "descripcion": "Hace clic en un botón dentro de un diálogo",
+      "parametros_requeridos": [
+        "boton"
+      ],
+      "parametros_opcionales": [
+        "alternativas"
+      ]
+    },
+    "verificar_resultado": {
+      "descripcion": "Verifica el resultado de una operación",
+      "parametros_requeridos": [
+        "tipo_verificacion"
+      ],
+      "parametros_opcionales": [
+        "mensaje_exito",
+        "mensaje_error"
+      ]
+    },
+    "manejar_dialogo_opcional": {
+      "descripcion": "Maneja un diálogo que puede o no aparecer",
+      "parametros_requeridos": [
+        "boton_si_aparece"
+      ],
+      "parametros_opcionales": [
+        "timeout"
+      ]
+    },
+    "presionar_tecla": {
+      "descripcion": "Presiona una tecla o combinación",
+      "parametros_requeridos": [
+        "tecla"
+      ],
+      "parametros_opcionales": [
+        "modificadores",
+        "repeticiones"
+      ]
+    },
+    "esperar": {
+      "descripcion": "Espera un tiempo determinado",
+      "parametros_requeridos": [
+        "segundos"
+      ]
+    },
+    "click_coordenadas": {
+      "descripcion": "Hace clic en coordenadas específicas de pantalla",
+      "parametros_requeridos": [
+        "x",
+        "y"
+      ],
+      "parametros_opcionales": [
+        "doble_click",
+        "clicks",
+        "tecla_despues"
+      ]
+    },
+    "seleccionar_archivo": {
+      "descripcion": "Selecciona un archivo en el dialogo de Windows (Abrir/Open)",
+      "parametros_requeridos": [
+        "ruta_archivo"
+      ],
+      "parametros_opcionales": [
+        "timeout"
+      ]
+    },
+    "buscar_texto_ocr": {
+      "descripcion": "Busca un texto en pantalla usando OCR y hace clic en su posicion si lo encuentra. Si no lo encuentra, falla la prueba",
+      "parametros_requeridos": [
+        "texto_buscar"
+      ],
+      "parametros_opcionales": [
+        "click",
+        "region",
+        "intentos",
+        "offset_x",
+        "offset_y",
+        "mensaje_exito",
+        "mensaje_error"
+      ]
+    }
+  }
+}

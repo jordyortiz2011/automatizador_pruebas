@@ -1,0 +1,65 @@
+# ── Entorno virtual ──────────────────────────────────────────
+venv/
+.venv/
+env/
+
+# ── Variables de entorno (credenciales) ──────────────────────
+.env
+.env.*
+!.env.example
+
+# ── Python ───────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+
+# ── Reportes generados automáticamente ───────────────────────
+reportes/
+reports/
+logs_pruebas/
+pretty.output
+
+# Reportes de menú auto-generados (los de corrección manual se conservan)
+REPORTE_MENUS.txt
+REPORTE_MENUS_ARBOL.txt
+REPORTE_MENUS_automatico.txt
+
+# ── Capturas de pantalla ──────────────────────────────────────
+screenshots_menus/
+screenshots_pruebas/
+screenshots_submenus/
+screenshots_*/
+
+# ── Directorios temporales de ejecución Flask ─────────────────
+bdd_run_*/
+tmp_bdd_*/
+
+# ── EasyOCR: caché de modelos descargados ────────────────────
+.EasyOCR/
+
+# ── IDEs y editores ──────────────────────────────────────────
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# ── Windows ──────────────────────────────────────────────────
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+Desktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# ── Claude Code (memoria local de sesiones) ──────────────────
+.claude/
+
+# ── Logs ─────────────────────────────────────────────────────
+*.log

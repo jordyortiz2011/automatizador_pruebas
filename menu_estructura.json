@@ -1,0 +1,393 @@
+{
+  "aplicacion": {
+    "nombre": "Contable Contador SQL 2026",
+    "titulo_ventana": "Contable Contador SQL",
+    "version": "2026"
+  },
+  "menus": {
+    "1_Archivos": {
+      "nombre": "Archivos",
+      "tecla_acceso": "Alt+A",
+      "opciones": {
+        "1_Empresas": {
+          "nombre": "Empresas",
+          "tiene_submenu": true,
+          "subopciones": {
+            "1_1_Empresas": {
+              "nombre": "Empresas",
+              "ventana_titulo": "EMPRESAS DEL SISTEMA",
+              "tiene_pruebas": true
+            },
+            "1_2_PropiedadesEmpresa": {
+              "nombre": "Propiedades de la Empresa",
+              "ventana_titulo": "Propiedades de la Empresa",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "2_Usuarios": {
+          "nombre": "Usuarios",
+          "tiene_submenu": false,
+          "ventana_titulo": "Usuarios",
+          "tiene_pruebas": false
+        },
+        "3_TipoCambio": {
+          "nombre": "Tipo de Cambio",
+          "tiene_submenu": false,
+          "ventana_titulo": "Tipo de Cambio",
+          "tiene_pruebas": false
+        },
+        "4_PlanContable": {
+          "nombre": "Plan Contable General Empresarial",
+          "tiene_submenu": true,
+          "subopciones": {
+            "4_1_PlanContable": {
+              "nombre": "Plan Contable General Empresarial",
+              "ventana_titulo": "Plan Contable",
+              "tiene_pruebas": false
+            },
+            "4_2_ComparativoPCGE": {
+              "nombre": "Comparativo PCGE",
+              "ventana_titulo": "Comparativo PCGE",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "5_Entidades": {
+          "nombre": "Entidades",
+          "tiene_submenu": true,
+          "subopciones": {
+            "5_1_Entidades": {
+              "nombre": "Entidades",
+              "ventana_titulo": "Entidades",
+              "tiene_pruebas": false
+            },
+            "5_2_EntidadesTributarias": {
+              "nombre": "Entidades Tributarias",
+              "ventana_titulo": "Entidades Tributarias",
+              "tiene_pruebas": false
+            },
+            "5_3_TipoEntidades": {
+              "nombre": "Tipo de Entidades",
+              "ventana_titulo": "Tipo de Entidades",
+              "tiene_pruebas": false
+            },
+            "5_4_ConfigurarProcesoAutomatico": {
+              "nombre": "Configurar Proceso Automático Actualización Agentes",
+              "tiene_pruebas": false
+            },
+            "5_5_ActualizarBuenosContribuyentes": {
+              "nombre": "Actualizar Buenos Contribuyentes",
+              "tiene_pruebas": false
+            },
+            "5_6_ActualizarAgentesRetencion": {
+              "nombre": "Actualizar Agentes de Retención",
+              "tiene_pruebas": false
+            },
+            "5_7_ActualizarAgentesPercepcion": {
+              "nombre": "Actualizar Agentes de Percepción",
+              "tiene_pruebas": false
+            },
+            "5_8_ActualizarNoHabidos": {
+              "nombre": "Actualizar contribuyentes No Habidos",
+              "tiene_pruebas": false
+            },
+            "5_9_ActualizarRenunciaIGV": {
+              "nombre": "Actualizar RUC's que renunciaron a la Exoneración del IGV",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "6_Subdiarios": {
+          "nombre": "Subdiarios",
+          "tiene_submenu": true,
+          "subopciones": {
+            "6_1_SubDiarios": {
+              "nombre": "Sub Diarios",
+              "ventana_titulo": "Sub Diarios",
+              "tiene_pruebas": false
+            },
+            "6_2_ControlSubDiario": {
+              "nombre": "Control Sub Diario por Usuario",
+              "ventana_titulo": "Control Sub Diario",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "7_Documentos": {
+          "nombre": "Documentos",
+          "tiene_submenu": true,
+          "subopciones": {
+            "7_1_Documentos": {
+              "nombre": "Documentos",
+              "ventana_titulo": "Documentos",
+              "tiene_pruebas": false
+            },
+            "7_2_NumeracionDocumentos": {
+              "nombre": "Numeración de Documentos",
+              "ventana_titulo": "Numeración de Documentos",
+              "tiene_pruebas": false
+            },
+            "7_3_CuentasPagarCobrar": {
+              "nombre": "Cuentas por Pagar y Cobrar",
+              "ventana_titulo": "Cuentas por Pagar y Cobrar",
+              "tiene_pruebas": false
+            },
+            "7_4_CuentasCajaChica": {
+              "nombre": "Cuentas Caja Chica",
+              "ventana_titulo": "Cuentas Caja Chica",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "8_FormatosBalance": {
+          "nombre": "Formatos Balance",
+          "tiene_submenu": true,
+          "subopciones": {
+            "8_1_EstadosFinancierosTributarios": {
+              "nombre": "Estados Financieros Tributarios",
+              "tiene_pruebas": false
+            },
+            "8_2_EstadosFinancierosNIIF": {
+              "nombre": "Estados Financieros NIIF Full",
+              "tiene_pruebas": false
+            },
+            "8_3_ECPNTributario": {
+              "nombre": "ECPN Tributario",
+              "tiene_submenu": true,
+              "subopciones": {
+                "8_3_1_EstadoCambiosPatrimonio": {
+                  "nombre": "Estado Cambios Patrimonio Neto Tributario",
+                  "tiene_pruebas": false
+                },
+                "8_3_2_ConfiguracionColumnas": {
+                  "nombre": "Configuración de Columnas del Reporte",
+                  "tiene_pruebas": false
+                }
+              }
+            },
+            "8_4_ECPNNIIF": {
+              "nombre": "ECPN NIIF",
+              "tiene_submenu": true,
+              "subopciones": {
+                "8_4_1_EstadoCambiosPatrimonioNIIF": {
+                  "nombre": "Estado Cambios Patrimonio Neto NIIF",
+                  "tiene_pruebas": false
+                },
+                "8_4_2_ConfiguracionColumnasNIIF": {
+                  "nombre": "Configuración de Columnas del Reporte",
+                  "tiene_pruebas": false
+                }
+              }
+            },
+            "8_5_FormatoFlujoEfectivo": {
+              "nombre": "Formato Flujo de Efectivo",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "9_CentroCostos": {
+          "nombre": "Centro de Costos",
+          "tiene_submenu": true,
+          "subopciones": {
+            "9_1_CentroCostos": {
+              "nombre": "Centro de Costos",
+              "tiene_pruebas": false
+            },
+            "9_2_CentroBeneficios": {
+              "nombre": "Centro de Beneficios",
+              "tiene_pruebas": false
+            },
+            "9_3_CentroCostosAlterno": {
+              "nombre": "Centro de Costos Alterno",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "10_MotivosNotaCredito": {
+          "nombre": "Motivos de Nota de Crédito",
+          "tiene_submenu": false,
+          "tiene_pruebas": false
+        },
+        "11_Presupuestos": {
+          "nombre": "Presupuestos",
+          "tiene_submenu": false,
+          "tiene_pruebas": false
+        },
+        "12_Activos": {
+          "nombre": "Activos",
+          "tiene_submenu": true,
+          "subopciones": {
+            "12_1_MantenimientoDepreciacion": {
+              "nombre": "Mantenimiento Depreciación",
+              "tiene_pruebas": false
+            },
+            "12_2_ControlActivos": {
+              "nombre": "Control de Activos",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "13_OtrosConceptos": {
+          "nombre": "Otros Conceptos Análisis por Documentos",
+          "tiene_submenu": false,
+          "tiene_pruebas": false
+        },
+        "14_BaseConocimientos": {
+          "nombre": "Base de Conocimientos",
+          "tiene_submenu": true,
+          "subopciones": {
+            "14_1_Configuracion": {
+              "nombre": "Configuración",
+              "tiene_pruebas": false
+            },
+            "14_2_Variables": {
+              "nombre": "Variables",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "15_TablasSUNAT": {
+          "nombre": "Tablas SUNAT",
+          "tiene_submenu": true,
+          "subopciones": {
+            "15_1_LibrosSUNAT": {
+              "nombre": "Libros SUNAT",
+              "tiene_pruebas": false
+            },
+            "15_2_TiposMedioPago": {
+              "nombre": "Tipos de Medio de Pago",
+              "tiene_pruebas": false
+            },
+            "15_3_TiposExistencias": {
+              "nombre": "Tipos de Existencias SUNAT",
+              "tiene_pruebas": false
+            },
+            "15_4_UnidadesMedida": {
+              "nombre": "Unidades de Medida SUNAT",
+              "tiene_pruebas": false
+            },
+            "15_5_CatalogoBienesServicios": {
+              "nombre": "Catálogo de Bienes y Servicios",
+              "tiene_pruebas": false
+            },
+            "15_6_EntidadesFinancieras": {
+              "nombre": "Entidades Financieras",
+              "tiene_pruebas": false
+            },
+            "15_7_DependenciasAduaneras": {
+              "nombre": "Dependencias Aduaneras",
+              "tiene_pruebas": false
+            },
+            "15_8_PorcentajePercepcion": {
+              "nombre": "Porcentaje de la Percepción",
+              "tiene_pruebas": false
+            },
+            "15_9_Detraccion": {
+              "nombre": "Detracción",
+              "tiene_submenu": true,
+              "subopciones": {
+                "15_9_1_PorcentajeDetraccion": {
+                  "nombre": "Porcentaje de la Detracción",
+                  "tiene_pruebas": false
+                },
+                "15_9_2_NumeroLoteDetraccion": {
+                  "nombre": "Número de Lote Detracción",
+                  "tiene_pruebas": false
+                },
+                "15_9_3_TipoOperacionDetraccion": {
+                  "nombre": "Tipo de Operación (Detracción)",
+                  "tiene_pruebas": false
+                }
+              }
+            },
+            "15_10_PorcentajeISC": {
+              "nombre": "Porcentaje del ISC",
+              "tiene_pruebas": false
+            },
+            "15_11_TiposDocumentos": {
+              "nombre": "Tipos de Documentos",
+              "tiene_pruebas": false
+            },
+            "15_12_TiposTransaccion": {
+              "nombre": "Tipos de Transacción (Reg. Esp.)",
+              "tiene_pruebas": false
+            },
+            "15_13_Paises": {
+              "nombre": "Países",
+              "tiene_pruebas": false
+            },
+            "15_14_Convenios": {
+              "nombre": "Convenios para evitar la doble tributación",
+              "tiene_pruebas": false
+            },
+            "15_15_TipoRenta": {
+              "nombre": "Tipo de Renta",
+              "tiene_pruebas": false
+            },
+            "15_16_ClasificacionBienes": {
+              "nombre": "Clasificación de bienes y servicios adquiridos",
+              "tiene_pruebas": false
+            },
+            "15_17_CatalogoEstadosFinancieros": {
+              "nombre": "Catálogo de Estados Financieros",
+              "tiene_pruebas": false
+            },
+            "15_18_TiposMoneda": {
+              "nombre": "Tipos de Moneda",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "16_Otros": {
+          "nombre": "Otros",
+          "tiene_submenu": true,
+          "subopciones": {
+            "16_1_ConfiguracionReporteGerencial": {
+              "nombre": "Configuración de Reporte Gerencial",
+              "tiene_pruebas": false
+            }
+          }
+        },
+        "17_Salir": {
+          "nombre": "Salir",
+          "tiene_submenu": false,
+          "tiene_pruebas": false
+        }
+      }
+    },
+    "2_Proceso": {
+      "nombre": "Proceso",
+      "tecla_acceso": "Alt+P",
+      "opciones": {}
+    },
+    "3_GestionFinanciera": {
+      "nombre": "Gestión Financiera",
+      "tecla_acceso": "navegacion",
+      "nav_pasos": 2,
+      "opciones": {}
+    },
+    "4_GestionContable": {
+      "nombre": "Gestión Contable",
+      "tecla_acceso": "navegacion",
+      "nav_pasos": 3,
+      "opciones": {}
+    },
+    "5_ReportesSunat": {
+      "nombre": "Reportes Sunat",
+      "tecla_acceso": "Alt+R",
+      "opciones": {}
+    },
+    "6_Utilitarios": {
+      "nombre": "Utilitarios",
+      "tecla_acceso": "Alt+U",
+      "opciones": {}
+    },
+    "7_Ayuda": {
+      "nombre": "?",
+      "tecla_acceso": "navegacion",
+      "nav_pasos": 6,
+      "opciones": {}
+    }
+  }
+}

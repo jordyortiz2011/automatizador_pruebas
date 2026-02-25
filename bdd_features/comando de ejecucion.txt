@@ -1,0 +1,170 @@
+
+
+python run_bdd.py --tags "@1.1.1_empresas and @crear" 
+
+python run_bdd.py --tags  "@1.1.2_propiedades_empresa and @modificar"
+
+python run_bdd.py --tags "@1.3_tipo_cambio and @crear" 
+
+
+python run_bdd.py --tags "@importar_formato_compra  and @validar_con_errores" 
+
+python run_bdd.py --tags "@importar_formato_compra  and @validar_sin_errores" 
+
+python run_bdd.py --tags "@6.1.3_importar_formato_compra and @validar_excel"
+
+
+python run_bdd.py --tags "@6.1.4_importar_formato_ventas and @cargar_excel" 
+
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_ccoddoc"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_razon_social"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_fecha_ven2"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_cuenta_base_imponible"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_ruc"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_icbper"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_otros_atributos"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_cuenta_total"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_glosa"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_codigo_pago"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_igv"
+
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_condicion"
+
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_regimen"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_moneda"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_centro_costo"
+
+python run_bdd.py --tags  "@6.1.4_importar_formato_ventas and @validacion_centro_costo_alterno"
+
+python run_bdd.py --tags  "@6.1.2_importar_formato_compra and @IC-001_validar_fecha_documento"
+
+python run_bdd.py --tags  "@6.1.2_importar_formato_compra and @IC-002_validar_codigo_documento"
+
+python run_bdd.py --tags  "@6.1.2_importar_formato_compra and @IC-003_validacion_cserie"
+
+python run_bdd.py --tags  "@6.1.2_importar_formato_compra and @IC-004_validacion_ruc"
+
+python run_bdd.py --tags  "@6.1.2_importar_formato_compra and @IC-005_validar_tipo_documento"
+
+python run_bdd.py --tags  "@6.1.2_importar_formato_compra and @IC-006_validacion_fecha_vencimiento"
+
+python run_bdd.py --tags  "@6.1.2_importar_formato_compra and @IC-007_validacion_moneda"
+
+python run_bdd.py --tags  "@6.1.2_importar_formato_compra and @IC-008_validacion_tipo_cambio"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-009_validacion_importe_total"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-009_validacion_importe_total"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-010_validacion_cuenta_base_imponible"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-011_validacion_bloque_referencia"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-012_validacion_condicion"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-013_validacion_cuenta_otros_tributos"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-014_validacion_cuenta_total"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-015_validacion_icbper"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-016_validacion_glosa"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-017_validacion_centro_costo" 
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-018_validacion_centro_costo_alterno"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-019_validacion_presupuesto"
+
+python run_bdd.py --tags  "6.1.2_importar_formato_compra and @IC-020_validacion_porcentaje_igv"
+
+
+python run_bdd.py --tags  "6.1.8_importar_formato_diario  and @ID-002_validar_cuenta_contable"
+
+python run_bdd.py --tags  "6.1.8_importar_formato_diario  and @ID-003_validar_debe_haber_no_cero"
+
+python run_bdd.py --tags  "6.1.8_importar_formato_diario  and @ID-004_validar_fecha_periodo_activo"
+
+python run_bdd.py --tags  "6.1.8_importar_formato_diario  and @ID-007_validar_tipo_documento"
+
+python run_bdd.py --tags  "6.1.8_importar_formato_diario  and @ID-008_validar_longitud_serie"
+
+python run_bdd.py --tags  "6.1.8_importar_formato_diario  and @ID-009_validar_longitud_numero"
+
+python run_bdd.py --tags  "6.1.8_importar_formato_diario  and @ID-010_validar_glosa_caracteres"
+
+python run_bdd.py --tags  "6.1.8_importar_formato_diario  and @ID-011_glosa_excede_longitud_80"
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and  @ID-012_ruc_invalido_tipo6"
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-013_ruc_invalido_tipo1"
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-014_ruc_no_existe"
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-015_codigo_presupuestal_no_existe"
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-016_asiento_multiple_moneda"
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-017_centro_costo_no_existe" 
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-018_fecha_vencimiento_menor_emision" 
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-019_periodo_contable_cerrado" 
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-020_numero_asiento_vacio" 
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-021_numero_asiento_no_numerico" 
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-022_numero_asiento_negativo" 
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-023_codigo_entidad_invalido"
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-024_tipo_operacion_invalido"
+
+python run_bdd.py --tags  "@6.1.8_importar_formato_diario and @ID-025_registro_duplicado_exacto"
+
+python run_bdd.py --tags  "@6.1.6_importar_formato_cobranza and @ICO-001_periodo_importacion"
+
+python run_bdd.py --tags  "@6.1.6_importar_formato_cobranza and @ICO-002_documento_cancelacion_no_definido"
+
+python run_bdd.py --tags  "@6.1.6_importar_formato_cobranza and @ICO-003_cuenta_cancelacion_no_definida"
+
+python run_bdd.py --tags  "@6.1.6_importar_formato_cobranza and @ICO-004_moneda_invalida"
+
+python run_bdd.py --tags  "@6.1.6_importar_formato_cobranza and @ICO-005_importe_cancelacion_negativo"
+
+python run_bdd.py --tags  "@6.1.6_importar_formato_cobranza and @ICO-006_validacion_codigo_pago"
+
+python run_bdd.py --tags  "@6.1.6_importar_formato_cobranza and @ICO-007_documento_cancelado_no_definido"
+
+python run_bdd.py --tags  "@6.1.6_importar_formato_cobranza and @ICO-008_ruc_longitud_invalida"
+
+python run_bdd.py --tags  "@6.1.6_importar_formato_cobranza and @ICO-009_importe_documento_negativo"
+
+
+
+
+
+
+
+
+
+
+
+
+

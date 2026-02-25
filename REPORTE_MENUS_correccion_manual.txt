@@ -1,0 +1,335 @@
+================================================================================
+  REPORTE DE MENUS - CONTABLE CONTADOR SQL 2026
+  Generado: 2026-02-05 10:29:08
+  (Opciones descubiertas automaticamente con OCR)
+================================================================================
+
+BARRA DE MENU PRINCIPAL:
+  Archivos | Proceso | Gestion Financiera | Gestion Contable | Reportes Sunat | Utilitarios | ?
+
+================================================================================
+  1. MENU: ARCHIVOS (Alt+A)
+================================================================================
+  1.  Empresas  ►
+        1.1  Empresas
+        1.2  Propiedades de la Empresa
+  2.  Usuarios
+  3.  Tipo de Cambio
+  4.  Plan Contable General Empresarial  ►
+        4.1  Plan Contable General Empresarial
+        4.2  Comparativo PCGE
+  5.  Entidades  ►
+        5.1  Entidades
+        5.2  Entidades Tributarias
+        5.3  Tipo de Entidades
+        5.4  Configurar Proceso Automatico Actualizacion Agentes
+        5.5  Actualizar Buenos Contribuyentes
+        5.6  Actualizar Agentes de Retención
+        5.7  Actualizar Agentes de Percepción
+        5.8  Actualizar contribuyentes No Habidos
+        5.9  Actualizar RUC'S que renunciaron a la Exoneración del IGV
+  6.  Subdiarios  ►
+        6.1  Sub Diarios
+        6.2  Control Sub Diario por Usuario
+  7.  Documentos  ►
+        7.1  Documentos
+        7.2  Numeración de Documentos
+        7.3  Cuentas por Pagar y Cobrar
+        7.4  Cuentas Caja Chica
+  8.  Formatos Balance  ►
+        8.1  Estados Financieros Tributarios
+        8.2  Estados Financieros NIIF Full
+        8.3  ECPN Tributario
+        8.4  ECPN NIIF
+        8.5  Formato Flujo de Efectivo
+  9.  Centro de Costos  ►
+        9.1  Centro de Costos
+        9.2  Centro de Beneficios
+        9.3  Centro de Costos Alterno
+  10.  Motivos de Nota de Crédito
+  11.  Presupuestos
+  12.  Activos  ►
+        12.1  Mantenimiento Depreciación
+        12.2  Control de Activos
+  13.  Otros Conceptos Análisis por Documentos
+  14.  Base de Conocimientos  ►
+        14.1  Configuración
+        14.2  Variables
+  15.  Tablas SUNAT  ►
+        15.1  Libros SUNAT
+        15.2  Tipos de Medio de Pago
+        15.3  Tipos de Existencias SUNAT
+        15.4  Unidades de Medida SUNAT
+        15.5  Catalogo de Bienes y Servicios
+        15.6  Entidades Financieras
+        15.7  Dependencias Aduaneras
+        15.8  Porcentaje de la Percepción
+        15.9  Detracción
+        15.10  Porcentaje del ISC
+        15.11  Tipos de Documentos
+        15.12  Tipos de Transacción (Reg: Esp.)
+        15.13  Paises
+        15.14  Convenios para evitar la doble tributación
+        15.15  Tipo de Renta
+        15.16  Clasificación de bienes y servicios adquiridos
+        15.17  Catálogo de Estados Financieros
+        15.18  Tipos de Moneda
+  16.  Otros  ►
+        16.1  Configuración de Reporte Gerencial
+  17.  Salir
+
+================================================================================
+  2. MENU: PROCESO (Alt+P)
+================================================================================
+  1.  Elección Empresa
+  2.  Cambio mes de Proceso
+  3.  Ingreso de Asientos
+  4.  Experto Contable
+  5.  Eliminación de Asientos
+  6.  Visor de Asientos
+  7.  Autorizacion de Amortizacion de CdP
+  8.  Distribucion de prorrateo de Credito fiscal
+  9.  Historial de Modificados - Eliminados
+  10.  Asientos de Cierre - Inicial  ►
+        10.1  Asientos de Cierre 6,7,9 / 8
+        10.2  Asientos de Cierre Transf. de la 89 a la 59
+        10.3  Asientos de Cierre Activo y Pasivo
+        10.4  Generar Asiento Inicial
+  11.  Asiento de Depreciación  ►
+        11.1  Ingreso de Activo
+        11.2  Calculo de Depreciación
+  12.  Asientos de Ajuste por Diferencia de Cambio  ►
+        12.1  Cuentas Analisis por Documentos
+        12.2  Cuentas Bancos
+        12.3  Saldos Financieros
+  13.  Anulacion de Retenciones - Percepciones  ►
+        13.1  Retenciones
+        13.2  Percepciones
+  14.  Auditoria electrónica  ►
+        14.1  Registro de Compras
+        14.2  Registro de Ventas
+        14.3  Detracciones
+
+================================================================================
+  3. MENU: GESTION FINANCIERA (navegacion con flechas)
+================================================================================
+  1.  Analisis por Documentos
+  2.  Analisis por Detalle
+  3.  Buscar documento
+  4.  Analisis de Gastos
+  5.  Detracciones  ►
+        5.1  Reporte de Detracciones (SPOT)
+        5.2  Utilitario Manejo de Detracciones
+        5.3  Reporte General de Detracciones
+        5.4  Reporte Detracciones - Compras
+        5.5  Reporte Detracciones - Ventas
+  6.  Estados Financieros NIIF
+  7.  Estados Financieros Tributarios
+  8.  Estados Financieros Comparativos
+  9.  Reporte Gerencial Estados financieros
+  10.  Inteligencia Financiera
+  11.  Presupuestos  ►
+        11.1  Partidas presupuestales
+        11.2  Presupuestos
+  12.  Centro de Costos  ►
+        12.1  Resultado Operacional
+        12.2  Movimiento por Centro de Costos
+        12.3  Saldo por Cuentas
+        12.4  Saldos por Centro de Costos
+        12.5  EGP por Centro de Costos
+        12.6  EGP por Centro de Costos del mes
+        12.7  Resultado operacional(2 C.C.)
+        12.8  EGP por Centro de Costos del Mes (2 C.C)
+        12.9  EGP por Centro de Costos acumulado al mes
+  13.  Centro de Beneficios  ►
+        13.1  EGP por Centro de Beneficios
+  14.  Gestion de Cuentas Cobrar y Pagar  ►
+        14.1  Cancelación de Documentos
+        14.2  Canje de Documentos
+        14.3  Reportes
+        14.4  Cancelación Renta Yta,
+  15.  Gestión y control de caja Chica  ►
+        15.1  Apertura de caja chica
+        15.2  Movimiento de Caja Chica
+        15.3  Cierre de Caja Chica
+        15.4  Reportes
+
+================================================================================
+  4. MENU: GESTION CONTABLE (navegacion con flechas)
+================================================================================
+  1.  Libro Diario
+  2.  Libro Mayor
+  3.  Registros de Compras
+  4.  Registros de Ventas
+  5.  Registros de Compras - IGV por acreditar
+  6.  Reporte Consolidado de Compras y Ventas Mensual
+  7.  Adopcion NIIF PYME
+  8.  Reporte especial  ►
+        8.1  Reporte registro auxiliar de adquisiciones
+  9.  Liquidación de Impuesto Mensual
+  10.  Conciliación Bancaria
+  11.  Libro Caja y Bancos
+  12.  Flujo de Caja Proyectada
+  13.  Reporte de Analisis destino por cuenta
+  14.  Balance Comprobación 10 Columnas
+  15.  Balance Comprobación de Sumas y Saldos
+  16.  Balance Comprobación de Sumas y Saldos Mensual
+  17.  Otros Reportes  ►
+        17.1  Saldos de la cuenta 45
+        17.2  Saldos de la cuenta 4
+  18.  Analisis por Naturaleza - Función
+
+================================================================================
+  5. MENU: REPORTES SUNAT (Alt+R)
+================================================================================
+  1.  Libros Tributarios Resolución 234  ►
+        1.1  Pb
+        1.2  Activar SIRE
+        1.3  Febrero
+        1.4  Manuales
+        1.5  LIBROS CONTABLE
+        1.6  Honeda
+        1.7  Soles
+        1.8  Libros Resolucion 234
+        1.9  Contabilidad Completa
+        1.10  Libro Caja
+        1.11  Libro Bancos
+        1.12  Libro Diario
+        1.13  Libro Mayor
+        1.14  Registro de Compras
+        1.15  Registro de Ventas
+        1.16  Libros Inventarios y Balar
+        1.17  Balance General
+        1.18  Detalle de la Cuenta
+        1.19  Detalle de las Cuenta
+        1.20  Detalle de la Cuenta
+        1.21  Detalle de las Cuenta
+        1.22  Detalle de la Cuenta
+        1.23  Detalle de la Cuenta 19
+        1.24  Detalle de la Cuenta
+        1.25  Detalle de la Cuenta ?
+        1.26  Detalle de la Cuenta
+        1.27  Detalle de la Cuenta
+        1.28  Detalle de la Cuenta
+        1.29  Detalle de la Cuenta
+        1.30  Detalle de las Cuenta
+        1.31  Detalle de las Cuenta
+        1.32  Detalle de la Cuenta !
+        1.33  Estado de Flujo de Eft
+        1.34  Estado Cambio de Pa
+        1.35  Balance de Comprob:
+        1.36  Estado de Resultado:
+        1.37  Contabilidad Simplificada
+        1.38  Registro de Compras
+        1.39  Registro de Ventas
+        1.40  Libro Diario Simplificado
+  2.  Libros Electronicos  ►
+        2.1  Pb
+        2.2  Activar SIRE
+        2.3  Febrero
+        2.4  Manuales
+        2.5  LIBROS CONTABLE
+        2.6  Honeda
+        2.7  Soles
+        2.8  Libros Resolucion 234
+        2.9  Contabilidad Simplificada
+        2.10  Registro de Compras
+        2.11  Registro de Ventas
+        2.12  Libro Diario Simplificado
+  3.  Sistemas Administrativos del IGV
+  4.  Renta dta - Categoria
+  5.  DAOT _ - Operaciones con Terceros
+  6.  Renta Anual - Balance de Comprobación  ►
+        6.1  Configurar
+        6.2  Renta Anual - Balance de Comprobación
+        6.3  Casilla 361 - Cuentas por Cobrar Comerciales - Terceros
+        6.4  Casilla 362 - Cuentas por Cobrar Comerciales - Relacionadas
+        6.5  Casilla 364 - Cuentas por Cobrar Diversas - Terceros
+        6.6  Casilla 365 - Cuentas por Cobrar Diversas - Relacionadas
+        6.7  Casilla 367 - Estimacion de Cuentas por Cobrar Dudosa
+        6.8  Casilla 404 Cuentas por Pagar Comerciales - Terceros
+        6.9  Casilla 405 Cuentas por Pagar Comerciales - Relacionados
+        6.10  Casilla 407 Cuentas por Pagar Diversas - Terceros
+        6.11  Casilla 408 Cuentas por = Pagar Diversas - Relacionadas
+  7.  PDB Exportadores - Compras
+  8.  PDB Exportadores - Tipo de Cambio
+  9.  PDB Exportadores - Forma Pago
+  10.  PDB Exportadores - Ventas
+  11.  Tercero_Retenedor  ►
+        11.1  Mantenimiento de Cuentas
+        11.2  Tercero Retenedor
+  12.  Facturacion Electronica  ►
+        12.1  Envio de Documentos de Retencion
+  13.  Auditoria de Asientos Contables
+
+================================================================================
+  6. MENU: UTILITARIOS (Alt+U)
+================================================================================
+  1.  Asistentes  ►
+        1.1  Copiar Tablas
+        1.2  Importar Formato de Compras
+        1.3  Importar Formato de Compras XML
+        1.4  Importar Formato de Ventas
+        1.5  Importar Formato de Ventas XML
+        1.6  Importar Formato de Cobranzas /Pagos
+        1.7  Importar Formato de Abonos Cargos
+        1.8  Importar Asientos de diario
+        1.9  Exporta lmportar Formato de Datos
+        1.10  Resumen de Contingencia - Comp. de Retención
+  2.  Mantenimiento de Datos  ►
+        2.1  Actualiza correlativo y Genera Saldo
+        2.2  Cancela Documentos
+        2.3  Documentos sin provision
+  3.  Regenerar Destinos Automaticos
+  4.  Actualizar datos generales
+  5.  Consistencia Documentaria
+  6.  Consistencia de Datos
+  7.  Consistencia EEFF
+  8.  Consistencia de Flujo del Efectivo
+  9.  Base de Datos  ►
+        9.1  Propiedades de Conexion
+        9.2  Verificar Estructuras BD
+  10.  Importador de datos Contaple SQL
+  11.  Generador de Archivos de Impresión
+  12.  Control de Accesos - Opciones de Empresa
+  13.  Cierre de Meses
+  14.  Copias de Seguridad (Backup)  ►
+        14.1  Generar Copia de Seguridad (backup)
+        14.2  Restaurar Copia de Seguridad (En esta Empresa)
+        14.3  Restaurar Copia de Seguridad (En nueva Empresa)
+  15.  Administrador de Extensiones
+  16.  Configuraciones de Variables del Sistema
+  17.  Envío y Recepción de Información  ►
+        17.1  Generar Informacion
+        17.2  Recepción Información
+  18.  Impresion de Asientos en Bloque
+  19.  Inconsistencias en Integracion OnLine  ►
+        19.1  Ventas
+        19.2  Cobranzas
+
+================================================================================
+  7. MENU: AYUDA (navegacion con flechas)
+================================================================================
+  1.  Acerca de
+
+================================================================================
+  RESUMEN
+================================================================================
+  Total de menus explorados: 7
+  Total de opciones descubiertas: 277
+
+================================================================================
+  TECLAS DE ACCESO RAPIDO
+================================================================================
+  Alt+A  ->  Archivos
+  Alt+P  ->  Proceso
+  Alt+R  ->  Reportes Sunat
+  Alt+U  ->  Utilitarios
+
+================================================================================
+  NOTAS
+================================================================================
+  - Opciones extraidas automaticamente con OCR (EasyOCR)
+  - Gestion Financiera y Gestion Contable requieren navegacion
+  - Screenshots guardadas en: screenshots_menus/
+================================================================================

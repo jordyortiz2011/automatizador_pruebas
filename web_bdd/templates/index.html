@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDD Test Runner </title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header>
+        <h1>BDD Test Runner</h1>
+        <span class="subtitle">Contable Contador SQL 2026</span>
+        <button id="btn-theme" title="Cambiar tema">&#x263E;</button>
+    </header>
+
+    <main>
+        <!-- Panel izquierdo: Explorador -->
+        <aside id="explorer">
+            <div class="panel-header">
+                <span>Explorador</span>
+                <div class="explorer-actions">
+                    <button id="btn-check-all" title="Marcar/Desmarcar todo">&#x2611;</button>
+                    <button id="btn-refresh-tree" title="Recargar arbol">&#x21bb;</button>
+                </div>
+            </div>
+            <div id="tree" class="tree-container"></div>
+        </aside>
+
+        <!-- Resize handle: explorador <-> editor -->
+        <div class="resize-handle" id="resize-explorer"></div>
+
+        <!-- Panel central: Editor + Cola -->
+        <section id="editor-panel">
+            <div class="panel-header">
+                <span id="editor-title">Selecciona un feature</span>
+                <div class="editor-actions">
+                    <span id="excel-badge" class="excel-badge" style="display:none">
+                        <span id="excel-badge-name"></span>
+                        <button id="btn-clear-excel" title="Quitar Excel cargado">&times;</button>
+                    </span>
+                    <button id="btn-load-excel" disabled title="Cargar Excel para todas las pruebas del feature">Cargar</button>
+                    <button id="btn-restore" disabled title="Restaurar desde disco">Restaurar</button>
+                </div>
+                <input type="file" id="excel-input" accept=".xlsx,.xls" style="display:none">
+            </div>
+            <div id="editor-container">
+                <pre id="editor-highlight" aria-hidden="true"><code id="editor-code"></code></pre>
+                <textarea id="editor" spellcheck="false" placeholder="Selecciona un archivo .feature del explorador..."></textarea>
+            </div>
+
+            <!-- Escenarios del feature actual -->
+            <div id="scenarios-panel">
+                <div class="panel-header">
+                    <span>Escenarios</span>
+                </div>
+                <div id="scenarios-list"></div>
+            </div>
+
+            <!-- Cola de ejecucion -->
+            <div id="queue-bar">
+                <div id="queue-header">
+                    <span id="queue-toggle">&#x25B6;</span>
+                    <span id="queue-count">0 escenarios</span>
+                    <div class="queue-actions">
+                        <button id="btn-clear-queue" title="Vaciar cola">Vaciar</button>
+                        <button id="btn-run" disabled title="Ejecutar escenarios en cola">Ejecutar</button>
+                        <button id="btn-stop" disabled title="Detener ejecucion">Detener</button>
+                    </div>
+                </div>
+                <div id="queue-list" class="collapsed"></div>
+            </div>
+        </section>
+
+        <!-- Resize handle: editor <-> columna derecha -->
+        <div class="resize-handle" id="resize-console"></div>
+
+        <!-- Columna derecha: Consola + Reporte -->
+        <div id="right-col">
+
+            <!-- Panel: Consola -->
+            <section id="console-panel">
+                <div class="panel-header">
+                    <span>Consola</span>
+                    <button id="btn-clear-console" title="Limpiar consola">Limpiar</button>
+                </div>
+                <div id="console" class="console-output"></div>
+            </section>
+
+            <!-- Resize handle vertical: consola <-> reporte -->
+            <div class="resize-handle-h" id="resize-report"></div>
+
+            <!-- Panel: Reporte -->
+            <section id="report-panel" style="display:none">
+                <div class="panel-header">
+                    <span>Reporte</span>
+                    <button id="btn-clear-report" title="Limpiar reporte">Limpiar</button>
+                </div>
+                <div id="report-content" class="report-content"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

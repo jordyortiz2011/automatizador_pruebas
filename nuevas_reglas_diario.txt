@@ -1,0 +1,252 @@
+Agrega nuevos casos de pruebas en el archivo: importar_formato_diario.feature . 
+Sigue la estructura el gherkin actual de: importar_formato_diario.feature
+Estos son los casos:
+ID-011	Importador Formato de Diario	Glosa excede longitud máxima (80)	Glosa supera límite permitido (ej: > 80 caracteres).
+ID-012	Importador Formato de Diario	RUC inválido cuando tipo de documento es RUC	RUC, cuando el tipo de comprobante es 6, no tiene 11 dígitos.
+ID-013	Importador Formato de Diario	RUC inválido cuando tipo de documento es DNI	RUC, cuando el tipo de comprobante es 1, no tiene 8 dígitos.
+ID-014	Importador Formato de Diario	RUC no existente	El RUC no existe en el sistema.
+ID-015	Importador Formato de Diario	Código presupuestal inexistente	Código del presupuesto no existe.
+ID-016	Importador Formato de Diario	Moneda múltiple en un asiento contable.	Moneda distinta de S (Soles) - D (Dólares) en el asiento contable.
+ID-017	Importador Formato de Diario	Centro de costo no existente	El centro de costo no se encuentra registrado.
+ID-018	Importador Formato de Diario	Fecha de vencimiento menor a fecha de emisión	Fecha_Vencimiento < Fecha_Emisión
+ID-019	Importador Formato de Diario	Registro en periodo contable cerrado	Periodo se encuentra cerrado contablemente.
+ID-020	Importador Formato de Diario	Número de Asiento Vacío	El Asiento se encuentra vacío.
+
+y este el gherkin:
+
+  /* ID-011*/
+    @importador_diario @critico @glosa_excede_longitud_80
+  Escenario: Importar archivo Excel de diario con glosa que excede longitud máxima (80) y bloquear generación de asientos
+    Dado que el sistema está conectado al módulo "Utilitarios_Asistentes_Importar_Formato_de_Diario"
+    Y el periodo activo es "Febrero 2026"
+    Cuando ejecuto la prueba "importar_diario_excel_glosa_excede_longitud_80" con los siguientes datos:
+      | campo             | valor                                                 |
+      | ruta_menu         | Utilitarios > Asistentes > Importar Formato de Diario |
+      | archivo           | IMPORTADOR_DIARIO_ID-011.xlsx                         |
+      | tipo_archivo      | .xlsx                                                 |
+      | sub_diario_diario | 005 - Diario General                                  |
+
+    Y el archivo contiene al menos un registro con glosa que excede la longitud máxima permitida (80) y el sistema la recorta automáticamente:
+      | nasiento | ccodcue  | cglosa_original                                                                                                                                                                                                 | cglosa_mostrada_en_importador                         | ndebe   | nhaber |
+      | 1        | 6211093  | La tecnología transforma la manera en que vivimos, trabajamos y nos comunicamos cada día. Aprender nuevas herramientas digitales nos permite crecer profesionalmente, mejorar procesos y adaptarnos a los cambios del mundo moderno, manteniendo siempre una actitud positiva y abierta al conocimiento. | La tecnología transforma la manera en que vivimos, trabajamos y nos comunicamos | 1500.00 | 0.00   |
+
+    Entonces el sistema debe mostrar inconsistencias
+    Y el panel inferior debe incluir el mensaje "La glosa no cumple la longitud requerida (80)."
+    Y el panel inferior debe indicar "Total inconsistencias: 1"
+    Y el botón "Generar asientos" debe estar deshabilitado
+    Y no se deben generar asientos contables hasta corregir la glosa con una longitud válida de 80 caracteres
+
+
+  /* ID-012*/
+    @importador_diario @critico @ruc_invalido_tipo6
+  Escenario: Importar archivo Excel de diario con RUC inválido cuando el tipo de documento es 6 y bloquear generación de asientos
+    Dado que el sistema está conectado al módulo "Utilitarios_Asistentes_Importar_Formato_de_Diario"
+    Y el periodo activo es "Febrero 2026"
+    Cuando ejecuto la prueba "importar_diario_excel_ruc_invalido_tipo6" con los siguientes datos:
+      | campo             | valor                                                 |
+      | ruta_menu         | Utilitarios > Asistentes > Importar Formato de Diario |
+      | archivo           | IMPORTADOR_DIARIO_ID-012.xlsx                         |
+      | tipo_archivo      | .xlsx                                                 |
+      | sub_diario_diario | 005 - Diario General                                  |
+
+    Y el archivo contiene al menos un registro con tipo de documento "6" y RUC con longitud distinta a 11 dígitos:
+      | nasiento | ccodcue | cglosa           | ndebe | nhaber  | ctipdoc | ccodruc   |
+      | 1        | 4111    | CUENTA POR PAGAR | 0.00  | 3000.00 | 6       | 44066908  |
+
+    Entonces el sistema debe mostrar inconsistencias
+    Y el panel inferior debe incluir el mensaje "El RUC [44066908] es inválido para tipo de documento 6."
+    Y el panel inferior debe indicar "Total inconsistencias: 1"
+    Y el botón "Generar asientos" debe estar deshabilitado
+    Y no se deben generar asientos contables hasta corregir el RUC a 11 dígitos
+
+
+  /* ID-013*/
+    @importador_diario @critico @ruc_invalido_tipo1
+  Escenario: Importar archivo Excel de diario con N° Doc Cliente inválido cuando el tipo de documento es 1 y bloquear generación de asientos
+    Dado que el sistema está conectado al módulo "Utilitarios_Asistentes_Importar_Formato_de_Diario"
+    Y el periodo activo es "Febrero 2026"
+    Cuando ejecuto la prueba "importar_diario_excel_ruc_invalido_tipo1" con los siguientes datos:
+      | campo             | valor                                                 |
+      | ruta_menu         | Utilitarios > Asistentes > Importar Formato de Diario |
+      | archivo           | IMPORTADOR_DIARIO_ID-013.xlsx                         |
+      | tipo_archivo      | .xlsx                                                 |
+      | sub_diario_diario | 005 - Diario General                                  |
+
+    Y el archivo contiene al menos un registro con tipo de documento "1" y N° Doc Cliente con longitud distinta a 8 dígitos:
+      | nasiento | ccodcue | cglosa           | ndebe   | nhaber | ctipdoc | ccodruc     |
+      | 1        | 6211093 | SUELDOS Y SALARIOS | 1500.00 | 0.00   | 1       | 10440669081 |
+
+    Entonces el sistema debe mostrar inconsistencias
+    Y el panel inferior debe incluir el mensaje "El N° Doc Cliente [10440669081] es inválido para tipo de documento 1."
+    Y el panel inferior debe indicar "Total inconsistencias: 1"
+    Y el botón "Generar asientos" debe estar deshabilitado
+    Y no se deben generar asientos contables hasta corregir el N° Doc Cliente a 8 dígitos
+
+
+  /* ID-014*/
+    @importador_diario @critico @ruc_no_existe
+  Escenario: Importar archivo Excel de diario con RUC no existente en el sistema y bloquear generación de asientos
+    Dado que el sistema está conectado al módulo "Utilitarios_Asistentes_Importar_Formato_de_Diario"
+    Y el periodo activo es "Febrero 2026"
+    Cuando ejecuto la prueba "importar_diario_excel_ruc_no_existe" con los siguientes datos:
+      | campo             | valor                                                 |
+      | ruta_menu         | Utilitarios > Asistentes > Importar Formato de Diario |
+      | archivo           | IMPORTADOR_DIARIO_ID-014.xlsx                         |
+      | tipo_archivo      | .xlsx                                                 |
+      | sub_diario_diario | 005 - Diario General                                  |
+
+    Y el archivo contiene al menos un registro con un RUC que no existe en el sistema:
+      | nasiento | ccodcue | cglosa             | ndebe   | nhaber | ctipdoc | ccodruc  | crazsoc                   |
+      | 1        | 6211093 | SUELDOS Y SALARIOS | 1500.00 | 0.00   | 1       | 74219568 | NOEMI PAOLA PAZ VILCHEZ   |
+
+    Entonces el sistema debe mostrar inconsistencias
+    Y el panel inferior debe incluir el mensaje "La entidad Tributaria [74219568] No existe..."
+    Y el panel inferior debe indicar "Total inconsistencias: 1"
+    Y el botón "Generar asientos" debe estar deshabilitado
+    Y no se deben generar asientos contables hasta registrar o corregir el RUC en el sistema
+
+
+  /* ID-015*/
+    @importador_diario @critico @codigo_presupuestal_no_existe
+  Escenario: Importar archivo Excel de diario con código presupuestal inexistente y bloquear generación de asientos
+    Dado que el sistema está conectado al módulo "Utilitarios_Asistentes_Importar_Formato_de_Diario"
+    Y el periodo activo es "Febrero 2026"
+    Cuando ejecuto la prueba "importar_diario_excel_codigo_presupuestal_inexistente" con los siguientes datos:
+      | campo             | valor                                                 |
+      | ruta_menu         | Utilitarios > Asistentes > Importar Formato de Diario |
+      | archivo           | IMPORTADOR_DIARIO_ID-015.xlsx                         |
+      | tipo_archivo      | .xlsx                                                 |
+      | sub_diario_diario | 005 - Diario General                                  |
+
+    Y el archivo contiene al menos un registro con código de presupuesto no existente:
+      | nasiento | ccodcue | cglosa             | ndebe   | nhaber | ccodpresu |
+      | 1        | 6211093 | SUELDOS Y SALARIOS | 1500.00 | 0.00   | 101002    |
+
+    Entonces el sistema debe mostrar inconsistencias
+    Y el panel inferior debe incluir el mensaje "El Código de Presupuesto [101002] No existe."
+    Y el panel inferior debe indicar "Total inconsistencias: 1"
+    Y el botón "Generar asientos" debe estar deshabilitado
+    Y no se deben generar asientos contables hasta corregir el código de presupuesto
+
+
+  /* ID-016*/
+    @importador_diario @critico @asiento_multiple_moneda
+  Escenario: Importar archivo Excel de diario con más de una moneda en el mismo asiento contable y bloquear generación de asientos
+    Dado que el sistema está conectado al módulo "Utilitarios_Asistentes_Importar_Formato_de_Diario"
+    Y el periodo activo es "Febrero 2026"
+    Cuando ejecuto la prueba "importar_diario_excel_asiento_multiple_moneda" con los siguientes datos:
+      | campo             | valor                                                 |
+      | ruta_menu         | Utilitarios > Asistentes > Importar Formato de Diario |
+      | archivo           | IMPORTADOR_DIARIO_ID-016.xlsx                         |
+      | tipo_archivo      | .xlsx                                                 |
+      | sub_diario_diario | 005 - Diario General                                  |
+
+    Y el archivo contiene un mismo número de asiento con más de una moneda:
+      | nasiento | ccodcue  | cglosa             | ndebe   | nhaber  | cmoneda |
+      | 1        | 6211093  | SUELDOS Y SALARIOS | 1500.00 | 0.00    | D       |
+      | 1        | 6211094  | SUELDOS Y SALARIOS | 1500.00 | 0.00    | S       |
+      | 1        | 4111     | SUELDOS Y SALARIOS | 0.00    | 3000.00 | S       |
+
+    Entonces el sistema debe mostrar inconsistencias
+    Y el panel inferior debe incluir el mensaje "El Asiento contable N°: 1, no puede tener más de una moneda, campo cmoneda de la Plantilla."
+    Y el panel inferior debe indicar "Total inconsistencias: 1"
+    Y el botón "Generar asientos" debe estar deshabilitado
+    Y no se deben generar asientos contables hasta unificar la moneda del asiento contable
+
+
+  /* ID-017*/
+    @importador_diario @critico @centro_costo_no_existe
+  Escenario: Importar archivo Excel de diario con centro de costo no existente y bloquear generación de asientos
+    Dado que el sistema está conectado al módulo "Utilitarios_Asistentes_Importar_Formato_de_Diario"
+    Y el periodo activo es "Febrero 2026"
+    Cuando ejecuto la prueba "importar_diario_excel_centro_costo_inexistente" con los siguientes datos:
+      | campo             | valor                                                 |
+      | ruta_menu         | Utilitarios > Asistentes > Importar Formato de Diario |
+      | archivo           | IMPORTADOR_DIARIO_ID-017.xlsx                         |
+      | tipo_archivo      | .xlsx                                                 |
+      | sub_diario_diario | 005 - Diario General                                  |
+
+    Y el archivo contiene al menos un registro con un centro de costo que no se encuentra registrado:
+      | nasiento | ccodcue | cglosa             | ndebe   | nhaber | ccodccos |
+      | 1        | 6211093 | SUELDOS Y SALARIOS | 1500.00 | 0.00   | 0201009  |
+
+    Entonces el sistema debe mostrar inconsistencias
+    Y el panel inferior debe incluir el mensaje "El Centro de Costo [0201009] No existe."
+    Y el panel inferior debe indicar "Total inconsistencias: 1"
+    Y el botón "Generar asientos" debe estar deshabilitado
+    Y no se deben generar asientos contables hasta corregir o registrar el centro de costo
+
+
+  /* ID-018*/
+    @importador_diario @critico @fecha_vencimiento_menor_emision
+  Escenario: Importar archivo Excel de diario con fecha de vencimiento menor a fecha de emisión y bloquear generación de asientos
+    Dado que el sistema está conectado al módulo "Utilitarios_Asistentes_Importar_Formato_de_Diario"
+    Y el periodo activo es "Febrero 2026"
+    Cuando ejecuto la prueba "importar_diario_excel_fecha_vencimiento_menor_emision" con los siguientes datos:
+      | campo             | valor                                                 |
+      | ruta_menu         | Utilitarios > Asistentes > Importar Formato de Diario |
+      | archivo           | IMPORTADOR_DIARIO_ID-018.xlsx                         |
+      | tipo_archivo      | .xlsx                                                 |
+      | sub_diario_diario | 005 - Diario General                                  |
+
+    Y el archivo contiene al menos un registro donde la fecha de vencimiento es menor a la fecha de emisión:
+      | nasiento | ccodcue | cglosa             | ndebe   | nhaber  | ffecha      | ffechaven   |
+      | 1        | 4111    | SUELDOS Y SALARIOS | 0.00    | 3000.00 | 19/02/2026  | 05/02/2026  |
+
+    Entonces el sistema debe mostrar inconsistencias
+    Y el panel inferior debe incluir el mensaje "La Fecha de Vencimiento [05/02/2026] no puede ser menor a la Fecha de Emisión [19/02/2026]."
+    Y el panel inferior debe indicar "Total inconsistencias: 1"
+    Y el botón "Generar asientos" debe estar deshabilitado
+    Y no se deben generar asientos contables hasta corregir la fecha de vencimiento
+
+
+  /* ID-019*/
+    @importador_diario @critico @periodo_contable_cerrado
+  Escenario: Importar archivo Excel de diario en periodo contable cerrado y bloquear generación de asientos
+    Dado que el sistema está conectado al módulo "Utilitarios_Asistentes_Importar_Formato_de_Diario"
+    Y el periodo activo es "Febrero 2026"
+    Y el periodo contable "Febrero 2026" se encuentra cerrado contablemente
+    Cuando ejecuto la prueba "importar_diario_excel_periodo_cerrado" con los siguientes datos:
+      | campo             | valor                                                 |
+      | ruta_menu         | Utilitarios > Asistentes > Importar Formato de Diario |
+      | archivo           | CARGA_DIARIO_FEBRERO26.xlsx                           |
+      | tipo_archivo      | .xlsx                                                 |
+      | sub_diario_diario | 005 - Diario General                                  |
+
+    Y el archivo contiene registros con fecha de documento dentro del periodo:
+      | nasiento | ccodcue  | cglosa             | ndebe   | nhaber  | ffecha      |
+      | 1        | 6211093  | SUELDOS Y SALARIOS | 1500.00 | 0.00    | 20/02/2026  |
+      | 1        | 6211094  | SUELDOS Y SALARIOS | 1500.00 | 0.00    | 20/02/2026  |
+      | 1        | 4111     | SUELDO Y SALARIOS  | 0.00    | 3000.00 | 20/02/2026  |
+
+    Y valido la información importada
+    Y intento generar el asiento contable
+    Entonces el sistema debe bloquear la generación de asientos
+    Y se debe mostrar el mensaje "El Mes de FEBRERO, se encuentra cerrado. No se pueden generar asientos en este mes."
+    Y no se deben generar asientos contables mientras el periodo permanezca cerrado
+
+
+    /* ID-020*/
+      @importador_diario @critico @numero_asiento_vacio
+  Escenario: Importar archivo Excel de diario con número de asiento vacío y asignar "0" por defecto
+    Dado que el sistema está conectado al módulo "Utilitarios_Asistentes_Importar_Formato_de_Diario"
+    Y el periodo activo es "Febrero 2026"
+    Cuando ejecuto la prueba "importar_diario_excel_numero_asiento_vacio" con los siguientes datos:
+      | campo             | valor                                                 |
+      | ruta_menu         | Utilitarios > Asistentes > Importar Formato de Diario |
+      | archivo           | IMPORTADOR_DIARIO_ID-020.xlsx                         |
+      | tipo_archivo      | .xlsx                                                 |
+      | sub_diario_diario | 005 - Diario General                                  |
+
+    Y el archivo contiene al menos un registro con el número de asiento vacío:
+      | nasiento | ccodcue  | cglosa             | ndebe   | nhaber  |
+      |          | 6211093  | SUELDOS Y SALARIOS | 1500.00 | 0.00    |
+      |          | 6211094  | SUELDOS Y SALARIOS | 1500.00 | 0.00    |
+      |          | 4111     | SUELDO Y SALARIOS  | 0.00    | 3000.00 |
+
+    Entonces el sistema debe validar el archivo importado
+    Y el sistema debe asignar el número de asiento "0" por defecto cuando el campo "nasiento" esté vacío
+    Y la grilla de importación debe mostrar "0" en la columna "Asiento" para dichas filas
+    Y el sistema no debe mostrar inconsistencias asociadas al "Número de Asiento Vacío" debido a que se autocompletó con "0"
+    Y el panel inferior debe indicar "Total inconsistencias: 1"
+

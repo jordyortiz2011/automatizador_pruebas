@@ -1,0 +1,113 @@
+ ya veo, la prueba se ejecutó correctamente cambiando en el feature. me
+  puedes explicar el flujo desde que inicia el comando?
+
+● Flujo completo desde el comando
+
+  venv\Scripts\python.exe -m behave bdd_features --no-capture                 
+  1. Behave arranca y lee configuracion                                       
+  Behave lee behave.ini y escanea el directorio bdd_features/:
+  - Encuentra environment.py (hooks)
+  - Encuentra steps/steps_automatizacion.py (step definitions)
+  - Busca recursivamente archivos .feature → encuentra
+  01_archivos/01_empresas/empresas.feature
+
+  2. before_all() — environment.py
+
+  Se ejecuta una sola vez antes de cualquier escenario:
+
+  environment.py:before_all()
+    → Agrega raiz del proyecto al sys.path
+    → Crea AutomatizadorPruebas("menu_estructura.json", "casos_prueba.json")
+        → Carga ambos JSON en memoria
+        → Inicializa OCR (EasyOCR con GPU)
+    → Llama conectar_aplicacion()
+        → Busca ventana "Contable Contador SQL 2026" con pywinauto
+        → Guarda referencia en self.ventana_principal
+    → context.conectado = True
+
+  3. Behave parsea el .feature
+
+  Lee empresas.feature y encuentra:
+  Escenario: Crear nueva empresa
+    Dado que el sistema esta conectado al modulo "1_1_Empresas"
+    Cuando ejecuto la prueba "crear_empresa" con los siguientes datos:
+      | campo       | valor            |
+      | codigo      | 998              |
+      | descripcion | EMPRESA PRUEBA 2 |
+      | ruc         | 20516411164      |
+    Entonces la prueba debe ser exitosa
+
+  4. Step Dado — steps_automatizacion.py:14
+
+  @given('que el sistema esta conectado al modulo "{modulo_id}"')
+  - Verifica que context.conectado == True
+  - Guarda context.modulo_id = "1_1_Empresas"
+
+  5. Step Cuando — steps_automatizacion.py:22
+
+  Este es el paso clave. Hace 4 cosas:
+
+  a) Lee la tabla del feature y construye un dict:
+  datos_override = {
+      "codigo": "998",
+      "descripcion": "EMPRESA PRUEBA 2",
+      "ruc": "20516411164"
+  }
+
+  b) Guarda los datos originales del JSON:
+  datos_original = {
+      "codigo": "999",            # ← valor original
+      "descripcion": "TEST",      # ← valor original
+      "ruc": "20508997567",       # ← valor original
+      "plantilla_activa": true,   # ← no se toca
+      "ruta_plantilla": "D:\\..." # ← no se toca
+  }
+
+  c) Hace update() — solo reemplaza los campos del feature:
+  prueba['datos_prueba'].update(datos_override)
+  # Resultado en memoria:
+  # "codigo": "998"              ← reemplazado
+  # "descripcion": "EMPRESA PRUEBA 2"  ← reemplazado
+  # "ruc": "20516411164"        ← reemplazado
+  # "plantilla_activa": true    ← intacto
+  # "ruta_plantilla": "D:\\..." ← intacto
+
+  d) Llama ejecutar_prueba("1_1_Empresas", "crear_empresa"):
+
+  ejecutar_prueba()
+    → Lee navegacion del JSON: tecla_menu="a", ruta=["Empresas","Empresas"]
+    → navegar_menu(): envia Alt+A → selecciona Empresas → Empresas
+    → verificar_ventana_ocr("EMPRESAS DEL SISTEMA"): screenshot + OCR
+    → Ejecuta cada paso del JSON:
+        Paso 1: click_boton "Nuevo" → usa atajo Alt+N
+        Paso 2: ingresar_texto campo "Código" valor "{datos_prueba.codigo}"
+                → resuelve "{datos_prueba.codigo}" → "998"  ← del feature
+        Paso 3: ingresar_texto campo "la " valor "{datos_prueba.descripcion}"
+                → resuelve → "EMPRESA PRUEBA 2"  ← del feature
+        Paso 4: ingresar_texto campo "RUC" valor "{datos_prueba.ruc}"
+                → resuelve → "20516411164"  ← del feature
+        Paso 5: esperar_dialogo "¿Está seguro de crear la empresa"
+        Paso 6: click_boton_dialogo "Sí"
+        Paso 7: click_boton_dialogo "Aceptar"
+        Paso 8: verificar_resultado en grid buscando codigo "998"
+    → cerrar_ventana_actual(): envia Alt+C
+    → Retorna ResultadoEjecucion(estado=EXITOSO)
+
+  e) En el finally, restaura los datos originales:
+  prueba['datos_prueba'] = datos_original
+  # El JSON en memoria vuelve a su estado original
+  # → no afecta escenarios posteriores
+
+  6. Step Entonces — steps_automatizacion.py:48
+
+  assert context.resultado.estado == ResultadoPrueba.EXITOSO
+  - Verifica que el resultado fue exitoso → pasa
+
+  7. after_all() — environment.py
+
+  - Si hubo resultados, genera reporte con automatizador.generar_reporte()
+
+  ---
+  En resumen: el feature solo aporta los datos. Todo el "cómo" (navegacion,
+  pasos, clicks, OCR) viene del JSON. El puente es el update() que inyecta los
+   valores del feature sobre datos_prueba antes de ejecutar.
